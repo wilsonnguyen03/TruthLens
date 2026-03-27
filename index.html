@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TruthLens - Unified Capstone UI" />
+    <meta name="theme-color" content="#007bff" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: {
+                900: '#0f0f1a',
+                800: '#1a1a2e',
+                700: '#232342',
+              },
+              neon: {
+                cyan: '#06b6d4',
+                red: '#ef4444',
+                amber: '#f59e0b',
+                green: '#10b981',
+                violet: '#8b5cf6',
+              },
+            },
+            fontFamily: {
+              heading: ['var(--font-heading-name)', 'sans-serif'],
+              body: ['var(--font-body-name)', 'sans-serif'],
+            },
+            spacing: {
+              base: 'var(--space-base)',
+            },
+            borderRadius: {
+              small: 'var(--radius-small)',
+              large: 'var(--radius-large)',
+            },
+            boxShadow: {
+              custom: 'var(--shadow-custom)',
+              'custom-hover': 'var(--shadow-custom-hover)',
+              'neon-cyan': '0 0 10px rgba(6, 182, 212, 0.4)',
+              'neon-red': '0 0 10px rgba(239, 68, 68, 0.4)',
+              'neon-violet': '0 0 10px rgba(139, 92, 246, 0.4)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide icons (global `lucide`) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- Chart.js (global `Chart`) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,2 @@
+# Static assets (images, fonts copied locally) go here.
+# The app currently uses CDN Tailwind/Lucide/Chart.js from index.html.

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Main Screen - Exported from UXMagic Copilot">
+    <title>Main Screen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: {
+                            900: '#0f0f1a',
+                            800: '#1a1a2e', 
+                            700: '#232342',
+                        },
+                        neon: {
+                            cyan: '#06b6d4',
+                            red: '#ef4444',
+                            amber: '#f59e0b',
+                            green: '#10b981',
+                            violet: '#8b5cf6'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['var(--font-heading-name)', 'sans-serif'],
+                        body: ['var(--font-body-name)', 'sans-serif'],
+                    },
+                    spacing: {
+                        base: 'var(--space-base)',
+                    },
+                    borderRadius: {
+                        small: 'var(--radius-small)',
+                        large: 'var(--radius-large)',
+                    },
+                    boxShadow: {
+                        custom: 'var(--shadow-custom)',
+                        'custom-hover': 'var(--shadow-custom-hover)',
+                        'neon-cyan': '0 0 10px rgba(6, 182, 212, 0.4)',
+                        'neon-red': '0 0 10px rgba(239, 68, 68, 0.4)',
+                        'neon-violet': '0 0 10px rgba(139, 92, 246, 0.4)',
+                    },
+                }
+            }
+        }
+    
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#007bff">
+    <meta name="color-scheme" content="light dark">
+    <meta name="author" content="UXMagic Copilot">
+</head>
+<body>
+    
+
+    <!-- Top Navigation & Input Zone -->
+    <header class="h-20 border-b border-white/10 bg-background-900/95 backdrop-blur-md flex items-center justify-between px-6 z-50 shrink-0 relative">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 w-64">
+            <div class="w-10 h-10 rounded bg-gradient-to-br from-neon-cyan to-blue-700 flex items-center justify-center shadow-neon-cyan relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-30"></div>
+                <i data-lucide="eye" class="text-white w-6 h-6 relative z-10"></i>
+            </div>
+            <div>
+                <span class="font-heading text-2xl font-bold tracking-wider text-white block leading-none">TRUTHLENS</span>
+                <span class="text-[10px] text-neon-cyan tracking-[0.2em] uppercase opacity-80">Forensic AI Suite</span>
+            </div>
+        </div>
+
+        <!-- Central Input / Mode Switcher -->
+        <div class="flex-1 max-w-3xl mx-4">
+            <div class="bg-background-800/80 p-1.5 rounded-lg border border-white/10 flex gap-1 relative">
+                <button onclick="switchMode('text')" id="tab-text" class="tab-active flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-white/5">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Text Analysis
+                </button>
+                <button onclick="switchMode('image')" id="tab-image" class="flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-sm font-medium text-gray-400 transition-all duration-300 hover:bg-white/5 hover:text-white">
+                    <i data-lucide="image" class="w-4 h-4"></i> Image Forensics
+                </button>
+                <button onclick="switchMode('video')" id="tab-video" class="flex-1 flex items-center justify-center gap-2 py-2 rounded-md text-sm font-medium text-gray-400 transition-all duration-300 hover:bg-white/5 hover:text-white">
+                    <i data-lucide="video" class="w-4 h-4"></i> Video Deepfake
+                </button>
+            </div>
+        </div>
+
+        <!-- User/Status -->
+        <div class="flex items-center gap-4 w-64 justify-end">
+            <div class="flex flex-col items-end mr-2">
+                <span class="text-xs text-gray-400 font-mono">SYSTEM STATUS</span>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse"></span>
+                    <span class="text-xs font-bold text-neon-green tracking-wide">ONLINE</span>
+                </div>
+            </div>
+            <button class="w-10 h-10 rounded-full bg-background-800 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-neon-cyan/50 transition-all">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+            </button>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 border border-white/10 overflow-hidden ring-2 ring-transparent hover:ring-neon-cyan/50 transition-all">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="User" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="flex-1 p-4 grid grid-cols-3 grid-rows-2 gap-4 overflow-hidden h-[calc(100vh-5rem)]">
+        
+        <!-- PANEL 1: Tamper / Authenticity Verdict (Shared) -->
+        <section class="glass-panel rounded-large p-5 flex flex-col relative overflow-hidden group">
+            <div class="flex justify-between items-start mb-2">
+                <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-neon-red"></i> Authenticity Verdict
+                </h2>
+                <span class="px-2 py-0.5 rounded bg-background-900 border border-white/10 text-[10px] text-gray-400 font-mono">ID: #8X92-A</span>
+            </div>
+            
+            <div class="flex-1 flex flex-col items-center justify-center relative">
+                <!-- Radial Gauge -->
+                <div class="relative w-48 h-48 flex items-center justify-center mb-2">
+                    <svg class="w-full h-full transform -rotate-90">
+                        <!-- Background Circle -->
+                        <circle cx="96" cy="96" r="80" stroke="#1e293b" stroke-width="16" fill="transparent"></circle>
+                        <!-- Progress Circle (Red for Manipulated) -->
+                        <circle cx="96" cy="96" r="80" stroke="#ef4444" stroke-width="16" fill="transparent" stroke-dasharray="502" stroke-dashoffset="60" class="animate-pulse-glow drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]" stroke-linecap="round"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span class="font-heading text-5xl font-bold text-white drop-shadow-md">88%</span>
+                        <span class="text-[10px] text-neon-red font-bold tracking-[0.2em] mt-1 uppercase">Confidence</span>
+                    </div>
+                </div>
+                
+                <div class="text-center w-full">
+                    <div class="inline-block px-6 py-2 bg-neon-red/10 border border-neon-red/50 rounded-md text-neon-red font-heading font-bold tracking-widest text-xl mb-4 shadow-neon-red">
+                        LIKELY MANIPULATED
+                    </div>
+                    <!-- Badges -->
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <span class="px-2 py-1 rounded bg-background-800 border border-white/10 text-xs text-gray-300 flex items-center gap-1.5 hover:border-neon-cyan/50 transition-colors">
+                            <i data-lucide="cpu" class="w-3 h-3 text-neon-cyan"></i> AI-Generated
+                        </span>
+                        <span class="px-2 py-1 rounded bg-background-800 border border-white/10 text-xs text-gray-300 flex items-center gap-1.5 hover:border-neon-amber/50 transition-colors">
+                            <i data-lucide="alert-triangle" class="w-3 h-3 text-neon-amber"></i> Disinformation
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 2: Source Intent & Political Bias (Shared) -->
+        <section class="glass-panel rounded-large p-5 flex flex-col">
+            <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                <i data-lucide="compass" class="w-4 h-4 text-neon-violet"></i> Source Intent &amp; Bias
+            </h2>
+            
+            <div class="flex-1 flex flex-col gap-4">
+                <!-- Political Compass (Top Half) -->
+                <div class="flex-1 relative bg-background-800/50 rounded border border-white/10 p-2">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+                        <div class="w-full h-[1px] bg-gray-400"></div>
+                        <div class="h-full w-[1px] bg-gray-400 absolute"></div>
+                    </div>
+                    <!-- Labels -->
+                    <span class="absolute top-2 left-1/2 -translate-x-1/2 text-[8px] text-gray-500 uppercase">Authoritarian</span>
+                    <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-[8px] text-gray-500 uppercase">Libertarian</span>
+                    <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[8px] text-gray-500 uppercase -rotate-90">Left</span>
+                    <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[8px] text-gray-500 uppercase rotate-90">Right</span>
+                    
+                    <!-- Plot Point -->
+                    <div class="absolute top-[35%] right-[30%] w-3 h-3 bg-neon-violet rounded-full shadow-[0_0_10px_rgba(139,92,246,0.8)] z-10 ring-2 ring-white/20">
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-background-900 text-[9px] px-1.5 py-0.5 rounded border border-neon-violet/30 text-neon-violet whitespace-nowrap">
+                            Right-Auth Lean
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intent Breakdown (Bottom Half) -->
+                <div class="h-24 flex items-center gap-4">
+                    <div class="w-24 h-24 relative shrink-0">
+                        <canvas id="intentChart"></canvas>
+                    </div>
+                    <div class="flex-1 grid grid-cols-2 gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-neon-red"></span>
+                            <span class="text-[10px] text-gray-300 uppercase">Propaganda (45%)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-neon-amber"></span>
+                            <span class="text-[10px] text-gray-300 uppercase">Clickbait (30%)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-neon-cyan"></span>
+                            <span class="text-[10px] text-gray-300 uppercase">Satire (15%)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-gray-600"></span>
+                            <span class="text-[10px] text-gray-300 uppercase">Organic (10%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 3: Detection Model Breakdown (Shared) -->
+        <section class="glass-panel rounded-large p-5 flex flex-col">
+            <div class="flex justify-between items-start mb-2">
+                <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="layers" class="w-4 h-4 text-neon-cyan"></i> Detection Models
+                </h2>
+                <button class="text-[10px] text-neon-cyan hover:text-white transition-colors border border-neon-cyan/30 px-2 py-0.5 rounded hover:bg-neon-cyan/10">View Logs</button>
+            </div>
+            
+            <div class="flex-1 flex items-center justify-center relative">
+                <div class="w-full h-48">
+                    <canvas id="detectionChart"></canvas>
+                </div>
+                <!-- Center Text Overlay -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none flex-col">
+                    <span class="text-2xl font-bold text-white font-heading">5</span>
+                    <span class="text-[10px] text-gray-400 uppercase tracking-wider">Active Models</span>
+                </div>
+            </div>
+            
+            <!-- Dynamic Legend based on Mode -->
+            <div id="model-legend" class="grid grid-cols-2 gap-y-2 gap-x-4 mt-2 border-t border-white/5 pt-3">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- PANEL 4: Social Propagation Network Map (Shared) -->
+        <section class="glass-panel rounded-large p-0 flex flex-col relative overflow-hidden col-span-1 row-start-2">
+            <div class="absolute top-4 left-4 z-10 pointer-events-none">
+                <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider bg-background-900/80 px-2 py-1 rounded backdrop-blur-sm border border-white/5 flex items-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4 text-neon-green"></i> Propagation Map
+                </h2>
+            </div>
+            
+            <div class="flex-1 relative bg-background-900 map-bg overflow-hidden cursor-move group">
+                <!-- World Map Silhouette -->
+                <div class="absolute inset-0 opacity-20" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg'); background-size: cover; background-position: center; filter: invert(1);"></div>
+                
+                <!-- Network Nodes -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full">
+                    <!-- Central Node (Origin) -->
+                    <div class="absolute top-[45%] left-[48%] w-4 h-4 bg-neon-red rounded-full shadow-[0_0_15px_rgba(239,68,68,0.8)] z-20 cursor-pointer hover:scale-125 transition-transform ring-2 ring-white/20"></div>
+                    
+                    <!-- Connecting Lines (SVG) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                        <line x1="48%" y1="45%" x2="35%" y2="35%" stroke="#ef4444" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4" class="animate-pulse"></line>
+                        <line x1="48%" y1="45%" x2="65%" y2="25%" stroke="#ef4444" stroke-width="1" stroke-opacity="0.6"></line>
+                        <line x1="48%" y1="45%" x2="60%" y2="65%" stroke="#ef4444" stroke-width="1" stroke-opacity="0.6"></line>
+                        <line x1="35%" y1="35%" x2="25%" y2="40%" stroke="#f59e0b" stroke-width="0.5" stroke-opacity="0.5"></line>
+                    </svg>
+                    
+                    <!-- Child Nodes -->
+                    <div class="absolute top-[35%] left-[35%] w-3 h-3 bg-neon-amber rounded-full shadow-[0_0_10px_rgba(245,158,11,0.6)] z-10 hover:scale-125 transition-transform cursor-pointer group/node">
+                        <!-- Tooltip -->
+                        <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-32 bg-background-900/95 backdrop-blur border border-white/20 text-[10px] text-white p-2 rounded opacity-0 group-hover/node:opacity-100 transition-opacity pointer-events-none z-50">
+                            <div class="font-bold text-neon-amber mb-1">@BotNet_Alpha</div>
+                            <div class="text-gray-400">Reach: 1.2M</div>
+                            <div class="text-gray-400">Credibility: 12/100</div>
+                        </div>
+                    </div>
+                    <div class="absolute top-[25%] left-[65%] w-2 h-2 bg-neon-cyan rounded-full shadow-[0_0_10px_rgba(6,182,212,0.6)] z-10"></div>
+                    <div class="absolute top-[65%] left-[60%] w-2 h-2 bg-neon-cyan rounded-full shadow-[0_0_10px_rgba(6,182,212,0.6)] z-10"></div>
+                    <div class="absolute top-[40%] left-[25%] w-2 h-2 bg-gray-500 rounded-full z-10"></div>
+                </div>
+
+                <!-- Map Controls -->
+                <div class="absolute bottom-3 right-3 flex flex-col gap-1">
+                    <button class="w-6 h-6 bg-background-800/80 rounded border border-white/10 text-gray-400 hover:text-white flex items-center justify-center"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                    <button class="w-6 h-6 bg-background-800/80 rounded border border-white/10 text-gray-400 hover:text-white flex items-center justify-center"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 5: Popularity & Traction (Shared) -->
+        <section class="glass-panel rounded-large p-5 flex flex-col col-span-1 row-start-2">
+            <div class="flex justify-between items-start mb-2">
+                <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="trending-up" class="w-4 h-4 text-neon-amber"></i> Traction Analysis
+                </h2>
+                <div class="flex gap-2">
+                    <span class="text-[10px] text-gray-500">Last 24h</span>
+                </div>
+            </div>
+            
+            <div class="flex-1 flex flex-col">
+                <!-- Line Chart -->
+                <div class="h-32 w-full relative mb-4">
+                    <canvas id="tractionChart"></canvas>
+                </div>
+                
+                <!-- Platform Breakdown -->
+                <div class="flex-1 flex flex-col justify-end gap-2">
+                    <div class="flex items-center justify-between text-[10px] text-gray-400 mb-1">
+                        <span>Platform Distribution</span>
+                        <span>Shares/Engagements</span>
+                    </div>
+                    <!-- Bar 1 -->
+                    <div class="w-full flex items-center gap-2">
+                        <i data-lucide="twitter" class="w-3 h-3 text-gray-400"></i>
+                        <div class="flex-1 h-1.5 bg-background-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-400 w-[65%]"></div>
+                        </div>
+                        <span class="text-[10px] text-gray-300 w-8 text-right">65%</span>
+                    </div>
+                    <!-- Bar 2 -->
+                    <div class="w-full flex items-center gap-2">
+                        <i data-lucide="facebook" class="w-3 h-3 text-gray-400"></i>
+                        <div class="flex-1 h-1.5 bg-background-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-600 w-[20%]"></div>
+                        </div>
+                        <span class="text-[10px] text-gray-300 w-8 text-right">20%</span>
+                    </div>
+                    <!-- Bar 3 -->
+                    <div class="w-full flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-3 h-3 text-gray-400"></i>
+                        <div class="flex-1 h-1.5 bg-background-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-orange-500 w-[15%]"></div>
+                        </div>
+                        <span class="text-[10px] text-gray-300 w-8 text-right">15%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 6: VARIABLE (Text / Image / Video) -->
+        <section class="glass-panel rounded-large p-0 flex flex-col col-span-1 row-start-2 relative overflow-hidden">
+            
+            <!-- STATE 1: TEXT ANALYSIS -->
+            <div id="panel-text" class="absolute inset-0 flex flex-col p-5 transition-opacity duration-300">
+                <div class="flex justify-between items-start mb-3">
+                    <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="file-search" class="w-4 h-4 text-neon-cyan"></i> Language Heatmap
+                    </h2>
+                    <div class="flex gap-2 text-[10px]">
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-neon-red/50 rounded-sm"></span> AI Generated</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-neon-amber/50 rounded-sm"></span> Emotional Manip.</span>
+                    </div>
+                </div>
+                <div class="flex-1 bg-background-800/50 rounded border border-white/5 p-4 overflow-y-auto font-mono text-xs leading-relaxed text-gray-300">
+                    <p class="mb-2">Analysis of provided text query:</p>
+                    <p>
+                        "Did Melbourne have an earthquake recently? Reports are flooding in about a <span class="highlight-red px-1 rounded cursor-help" title="High probability AI-generated phrasing">massive seismic event that the government is trying to hide</span>. Sources say the epicenter was near the CBD and caused <span class="highlight-amber px-1 rounded cursor-help" title="Emotional manipulation detected">catastrophic structural failure</span> that mainstream media is ignoring."
+                    </p>
+                    <p class="mt-2">
+                        "Experts warn that <span class="highlight-red px-1 rounded cursor-help" title="Logical fallacy: Appeal to anonymous authority">secret geological weapons</span> may have been tested. Citizens are advised to <span class="highlight-amber px-1 rounded cursor-help" title="Fear-mongering detected">evacuate immediately</span> and stop trusting official channels."
+                    </p>
+                </div>
+                <div class="mt-3 pt-3 border-t border-white/5 flex justify-between items-center">
+                    <span class="text-[10px] text-gray-500">Analyzed 48 words</span>
+                    <span class="text-xs font-bold text-neon-red">AI Probability: 92%</span>
+                </div>
+            </div>
+
+            <!-- STATE 2: IMAGE FORENSICS (Hidden by default) -->
+            <div id="panel-image" class="absolute inset-0 flex flex-col p-0 opacity-0 pointer-events-none transition-opacity duration-300">
+                <div class="absolute top-4 left-4 z-20">
+                    <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider bg-background-900/80 px-2 py-1 rounded backdrop-blur-sm border border-white/5 flex items-center gap-2">
+                        <i data-lucide="scan-eye" class="w-4 h-4 text-neon-cyan"></i> Spatial Tampering Map
+                    </h2>
+                </div>
+                
+                <div class="flex-1 relative bg-black flex items-center justify-center overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="w-full h-full object-cover opacity-60 grayscale" alt="Analyzed Image">
+                    
+                    <!-- ELA Heatmap Overlay -->
+                    <div class="absolute inset-0 mix-blend-overlay opacity-80">
+                        <div class="absolute top-[20%] right-[30%] w-32 h-32 bg-neon-red blur-2xl rounded-full opacity-60 animate-pulse"></div>
+                        <div class="absolute bottom-[40%] left-[20%] w-20 h-20 bg-neon-amber blur-xl rounded-full opacity-40"></div>
+                    </div>
+                    
+                    <!-- Detection Boxes -->
+                    <div class="absolute top-[25%] right-[32%] w-24 h-24 border-2 border-neon-red bg-neon-red/10 flex items-start justify-end p-1">
+                        <span class="bg-neon-red text-white text-[8px] px-1 font-bold">CLONED</span>
+                    </div>
+                </div>
+                
+                <!-- Sidebar Strip -->
+                <div class="absolute right-0 top-0 bottom-0 w-16 bg-background-900/90 border-l border-white/10 flex flex-col items-center py-4 gap-4 z-20 backdrop-blur-md">
+                    <div class="flex flex-col items-center gap-1">
+                        <div class="w-8 h-8 rounded bg-neon-red/20 border border-neon-red text-neon-red flex items-center justify-center text-[10px] font-bold">98</div>
+                        <span class="text-[8px] text-gray-400 uppercase rotate-0">ELA</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <div class="w-8 h-8 rounded bg-neon-amber/20 border border-neon-amber text-neon-amber flex items-center justify-center text-[10px] font-bold">65</div>
+                        <span class="text-[8px] text-gray-400 uppercase text-center leading-tight">Noise</span>
+                    </div>
+                    <div class="mt-auto">
+                        <button class="p-2 text-neon-cyan hover:text-white"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATE 3: VIDEO DEEPFAKE (Hidden by default) -->
+            <div id="panel-video" class="absolute inset-0 flex flex-col p-5 opacity-0 pointer-events-none transition-opacity duration-300 scanline">
+                <div class="flex justify-between items-start mb-2 relative z-10">
+                    <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="activity" class="w-4 h-4 text-neon-cyan"></i> Signal Anomaly
+                    </h2>
+                    <div class="flex gap-2">
+                        <span class="w-2 h-2 rounded-full bg-neon-red animate-pulse"></span>
+                        <span class="text-[10px] text-neon-red font-mono">ANOMALY @ 00:14</span>
+                    </div>
+                </div>
+                
+                <div class="flex-1 relative z-10 flex flex-col justify-end">
+                    <!-- Waveform Canvas -->
+                    <div class="h-full w-full relative">
+                        <canvas id="waveformChart"></canvas>
+                        
+                        <!-- Anomaly Highlight Overlay -->
+                        <div class="absolute top-0 bottom-8 left-[35%] w-[15%] bg-neon-red/10 border-l border-r border-neon-red/30 pointer-events-none flex flex-col justify-between py-1">
+                            <span class="text-[8px] text-neon-red bg-black/50 px-1 self-center">AUDIO SPIKE</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Scrubber -->
+                    <div class="h-8 bg-background-800 border-t border-white/10 mt-2 relative flex items-center px-2">
+                        <div class="absolute left-[35%] top-0 bottom-0 w-0.5 bg-neon-red z-20">
+                            <div class="absolute -top-1 -left-1 w-2.5 h-2.5 bg-neon-red rotate-45"></div>
+                        </div>
+                        <!-- Frames -->
+                        <div class="flex-1 flex justify-between gap-0.5 h-4 opacity-50">
+                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
+                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
+                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
+                            <div class="flex-1 bg-neon-red rounded-sm"></div> <!-- Bad Frame -->
+                            <div class="flex-1 bg-neon-red rounded-sm"></div> <!-- Bad Frame -->
+                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
+                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Floating Chatbot -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="toggleChat()" class="w-14 h-14 rounded-full bg-neon-cyan hover:bg-cyan-400 text-background-900 shadow-[0_0_20px_rgba(6,182,212,0.6)] flex items-center justify-center transition-all hover:scale-105 group relative">
+            <i data-lucide="message-square" class="w-6 h-6 fill-current"></i>
+            <span class="absolute right-0 top-0 flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-neon-red"></span>
+            </span>
+        </button>
+        
+        <!-- Chat Panel -->
+        <div id="chat-panel" class="hidden absolute bottom-20 right-0 w-80 h-96 bg-background-800/95 backdrop-blur-xl border border-white/10 rounded-large shadow-2xl flex flex-col overflow-hidden transform origin-bottom-right transition-all">
+            <div class="p-4 border-b border-white/10 bg-background-900/50 flex justify-between items-center">
+                <span class="font-heading font-bold text-white flex items-center gap-2">
+                    <i data-lucide="bot" class="w-4 h-4 text-neon-cyan"></i> TruthBot AI
+                </span>
+                <button onclick="toggleChat()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex-1 p-4 overflow-y-auto space-y-3">
+                <div class="flex gap-2">
+                    <div class="w-6 h-6 rounded bg-neon-cyan/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="bot" class="w-3 h-3 text-neon-cyan"></i>
+                    </div>
+                    <div class="bg-white/5 p-2 rounded-lg rounded-tl-none text-xs text-gray-200">
+                        I've analyzed the content. The text shows strong indicators of AI generation (92%), specifically using patterns common to GPT-4 models. The sentiment is artificially amplified to evoke fear.
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 border-t border-white/10">
+                <div class="relative">
+                    <input type="text" placeholder="Ask about the analysis..." class="w-full bg-background-900 border border-white/10 rounded px-3 py-2 text-xs text-white focus:border-neon-cyan/50 focus:outline-none">
+                    <button class="absolute right-2 top-1.5 text-neon-cyan hover:text-white"><i data-lucide="send" class="w-3 h-3"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- STATE MANAGEMENT ---
+        function switchMode(mode) {
+            // 1. Update Tabs
+            document.querySelectorAll('[id^="tab-"]').forEach(el => {
+                el.classList.remove('tab-active', 'text-neon-cyan');
+                el.classList.add('text-gray-400');
+            });
+            const activeTab = document.getElementById(`tab-${mode}`);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('text-gray-400');
+
+            // 2. Toggle Panel 6 Content
+            ['text', 'image', 'video'].forEach(m => {
+                const panel = document.getElementById(`panel-${m}`);
+                if (m === mode) {
+                    panel.classList.remove('opacity-0', 'pointer-events-none');
+                } else {
+                    panel.classList.add('opacity-0', 'pointer-events-none');
+                }
+            });
+
+            // 3. Update Shared Charts Data (Simulation)
+            updateChartsForMode(mode);
+        }
+
+        function toggleChat() {
+            const panel = document.getElementById('chat-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        // --- CHART CONFIGURATION ---
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+
+        // 1. Intent Chart (Pie)
+        const ctxIntent = document.getElementById('intentChart').getContext('2d');
+        const intentChart = new Chart(ctxIntent, {
+            type: 'pie',
+            data: {
+                labels: ['Propaganda', 'Clickbait', 'Satire', 'Organic'],
+                datasets: [{
+                    data: [45, 30, 15, 10],
+                    backgroundColor: ['#ef4444', '#f59e0b', '#06b6d4', '#4b5563'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // 2. Detection Models (Doughnut)
+        const ctxDetection = document.getElementById('detectionChart').getContext('2d');
+        const detectionChart = new Chart(ctxDetection, {
+            type: 'doughnut',
+            data: {
+                labels: ['NLP Classifiers', 'Sentiment Analysis', 'Fact Check API', 'Source Credibility'],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: ['#06b6d4', '#8b5cf6', '#f59e0b', '#10b981'],
+                    borderWidth: 0,
+                    cutout: '75%'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // 3. Traction (Line)
+        const ctxTraction = document.getElementById('tractionChart').getContext('2d');
+        const tractionChart = new Chart(ctxTraction, {
+            type: 'line',
+            data: {
+                labels: ['0h', '4h', '8h', '12h', '16h', '20h', '24h'],
+                datasets: [{
+                    label: 'Engagement Velocity',
+                    data: [12, 19, 45, 120, 145, 160, 155],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#f59e0b'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { display: false }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // 4. Waveform (Video Panel)
+        const ctxWaveform = document.getElementById('waveformChart').getContext('2d');
+        const waveformChart = new Chart(ctxWaveform, {
+            type: 'bar',
+            data: {
+                labels: Array.from({length: 40}, (_, i) => i),
+                datasets: [{
+                    data: Array.from({length: 40}, () => Math.random() * 0.5 + 0.2),
+                    backgroundColor: (ctx) => {
+                        const idx = ctx.dataIndex;
+                        return (idx >= 14 && idx <= 18) ? '#ef4444' : '#06b6d4';
+                    },
+                    borderRadius: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { x: { display: false }, y: { display: false } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // --- DYNAMIC DATA UPDATER ---
+        function updateChartsForMode(mode) {
+            const legendContainer = document.getElementById('model-legend');
+            legendContainer.innerHTML = ''; // Clear legend
+
+            if (mode === 'text') {
+                detectionChart.data.labels = ['NLP Classifiers', 'Sentiment', 'Fact Check', 'Source Credibility'];
+                detectionChart.data.datasets[0].data = [40, 30, 20, 10];
+                
+                // Add Legend Items
+                ['NLP Classifiers (40%)', 'Sentiment (30%)', 'Fact Check (20%)', 'Source (10%)'].forEach((text, i) => {
+                    const colors = ['bg-neon-cyan', 'bg-neon-violet', 'bg-neon-amber', 'bg-neon-green'];
+                    legendContainer.innerHTML += `<div class="flex items-center gap-2 text-[10px] text-gray-400"><span class="w-2 h-2 rounded-full ${colors[i]}"></span> ${text}</div>`;
+                });
+
+            } else if (mode === 'image') {
+                detectionChart.data.labels = ['ELA Analysis', 'Reverse Search', 'Metadata', 'Noise Profile'];
+                detectionChart.data.datasets[0].data = [50, 20, 15, 15];
+                
+                ['ELA Analysis (50%)', 'Reverse Search (20%)', 'Metadata (15%)', 'Noise Profile (15%)'].forEach((text, i) => {
+                    const colors = ['bg-neon-cyan', 'bg-neon-violet', 'bg-neon-amber', 'bg-neon-green'];
+                    legendContainer.innerHTML += `<div class="flex items-center gap-2 text-[10px] text-gray-400"><span class="w-2 h-2 rounded-full ${colors[i]}"></span> ${text}</div>`;
+                });
+
+            } else if (mode === 'video') {
+                detectionChart.data.labels = ['Frame Consistency', 'Audio Sync', 'Face Landmarks', 'Deepfake Model'];
+                detectionChart.data.datasets[0].data = [35, 25, 20, 20];
+                
+                ['Frame Consistency (35%)', 'Audio Sync (25%)', 'Face Landmarks (20%)', 'Deepfake Model (20%)'].forEach((text, i) => {
+                    const colors = ['bg-neon-cyan', 'bg-neon-violet', 'bg-neon-amber', 'bg-neon-green'];
+                    legendContainer.innerHTML += `<div class="flex items-center gap-2 text-[10px] text-gray-400"><span class="w-2 h-2 rounded-full ${colors[i]}"></span> ${text}</div>`;
+                });
+            }
+            detectionChart.update();
+        }
+
+        // Initialize with Text Mode
+        updateChartsForMode('text');
+
+    </script>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+.landing-theme {
+  /* From Landing Page export */
+  --font-heading-name: 'Space Grotesk';
+  --font-body-name: 'Inter';
+  --radius-small: 0.375rem;
+  --radius-large: 0.875rem;
+  --space-base: 1rem;
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-body: 0px;
+  --shadow-custom: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-custom-hover: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+  /* Keep the landing variable set, but let the app-wide (dashboard) dark background show through. */
+  background-color: transparent;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.dashboard-theme {
+  /* From Main Screen export */
+  --font-heading-name: 'Rajdhani';
+  --font-body-name: 'Inter';
+  --radius-small: 4px;
+  --radius-large: 12px;
+  --space-base: 1rem;
+  --letter-spacing-heading: 1px;
+  --letter-spacing-body: 0px;
+  --shadow-custom: 0px 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-custom-hover: 0px 8px 30px rgba(0, 0, 0, 0.6);
+
+  background-color: #0f0f1a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
