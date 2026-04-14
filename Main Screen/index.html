@@ -108,11 +108,11 @@
         
         <!-- PANEL 1: Tamper / Authenticity Verdict (Shared) -->
         <section class="glass-panel rounded-large p-5 flex flex-col relative overflow-hidden group">
-            <div class="flex justify-between items-start mb-2">
+            <div class="tl-panel-authenticity-header flex justify-between items-start mb-2 gap-2">
                 <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
                     <i data-lucide="shield-alert" class="w-4 h-4 text-neon-red"></i> Authenticity Verdict
                 </h2>
-                <span class="px-2 py-0.5 rounded bg-background-900 border border-white/10 text-[10px] text-gray-400 font-mono">ID: #8X92-A</span>
+                <span data-tl-authenticity-id="1" class="px-2 py-0.5 rounded bg-background-900 border border-white/10 text-[10px] text-gray-300 font-mono whitespace-nowrap shrink-0">ID: #8X92-A</span>
             </div>
             
             <div class="flex-1 flex flex-col items-center justify-center relative">
@@ -228,10 +228,13 @@
         </section>
 
         <!-- PANEL 4: Social Propagation Network Map (Shared) -->
-        <section class="glass-panel rounded-large p-0 flex flex-col relative overflow-hidden col-span-1 row-start-2">
-            <div class="absolute top-4 left-4 z-10 pointer-events-none">
-                <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider bg-background-900/80 px-2 py-1 rounded backdrop-blur-sm border border-white/5 flex items-center gap-2">
-                    <i data-lucide="globe" class="w-4 h-4 text-neon-green"></i> Propagation Map
+        <section class="tl-propagation-map-section glass-panel rounded-large p-0 flex flex-col relative overflow-hidden col-span-1 row-start-2">
+            <div class="tl-propagation-map-title-wrap absolute top-3 left-3 pointer-events-none">
+                <h2 class="tl-hud-panel-title font-heading text-sm text-white uppercase tracking-wider flex items-center gap-2">
+                    <span class="tl-hud-panel-title-icon inline-flex items-center justify-center shrink-0">
+                        <i data-lucide="globe" class="w-[14px] h-[14px] text-cyan-300"></i>
+                    </span>
+                    <span class="tl-propagation-map-title-text font-semibold tracking-wide">Propagation Map</span>
                 </h2>
             </div>
             
@@ -330,16 +333,16 @@
             
             <!-- STATE 1: TEXT ANALYSIS -->
             <div id="panel-text" class="absolute inset-0 flex flex-col p-5 transition-opacity duration-300">
-                <div class="flex justify-between items-start mb-3">
+                <div class="flex flex-col gap-2 mb-3 shrink-0">
                     <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
                         <i data-lucide="file-search" class="w-4 h-4 text-neon-cyan"></i> Language Heatmap
                     </h2>
-                    <div class="flex gap-2 text-[10px]">
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-neon-red/50 rounded-sm"></span> AI Generated</span>
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-neon-amber/50 rounded-sm"></span> Emotional Manip.</span>
+                    <div data-tl-text-legend="1" class="flex flex-wrap gap-x-3 gap-y-1.5 text-[10px] text-gray-300">
+                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 bg-neon-red/70 rounded-sm shrink-0 ring-1 ring-neon-red/40"></span> AI Generated</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 bg-neon-amber/70 rounded-sm shrink-0 ring-1 ring-neon-amber/40"></span> Emotional Manip.</span>
                     </div>
                 </div>
-                <div class="flex-1 bg-background-800/50 rounded border border-white/5 p-4 overflow-y-auto font-mono text-xs leading-relaxed text-gray-300">
+                <div class="flex-1 min-h-0 bg-background-800/50 rounded border border-white/5 p-4 overflow-y-auto font-mono text-xs leading-relaxed text-gray-300">
                     <p class="mb-2">Analysis of provided text query:</p>
                     <p>
                         "Did Melbourne have an earthquake recently? Reports are flooding in about a <span class="highlight-red px-1 rounded cursor-help" title="High probability AI-generated phrasing">massive seismic event that the government is trying to hide</span>. Sources say the epicenter was near the CBD and caused <span class="highlight-amber px-1 rounded cursor-help" title="Emotional manipulation detected">catastrophic structural failure</span> that mainstream media is ignoring."
@@ -348,90 +351,163 @@
                         "Experts warn that <span class="highlight-red px-1 rounded cursor-help" title="Logical fallacy: Appeal to anonymous authority">secret geological weapons</span> may have been tested. Citizens are advised to <span class="highlight-amber px-1 rounded cursor-help" title="Fear-mongering detected">evacuate immediately</span> and stop trusting official channels."
                     </p>
                 </div>
-                <div class="mt-3 pt-3 border-t border-white/5 flex justify-between items-center">
+                <div class="mt-3 pt-3 border-t border-white/5 flex flex-col gap-1.5 items-start">
+                    <span class="text-xs font-bold text-neon-red tracking-wide">AI Probability: 92%</span>
                     <span class="text-[10px] text-gray-500">Analyzed 48 words</span>
-                    <span class="text-xs font-bold text-neon-red">AI Probability: 92%</span>
                 </div>
             </div>
 
-            <!-- STATE 2: IMAGE FORENSICS (Hidden by default) -->
-            <div id="panel-image" class="absolute inset-0 flex flex-col p-0 opacity-0 pointer-events-none transition-opacity duration-300">
-                <div class="absolute top-4 left-4 z-20">
-                    <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider bg-background-900/80 px-2 py-1 rounded backdrop-blur-sm border border-white/5 flex items-center gap-2">
-                        <i data-lucide="scan-eye" class="w-4 h-4 text-neon-cyan"></i> Spatial Tampering Map
-                    </h2>
-                </div>
-                
-                <div class="flex-1 relative bg-black flex items-center justify-center overflow-hidden group">
-                    <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="w-full h-full object-cover opacity-60 grayscale" alt="Analyzed Image">
-                    
+            <!-- STATE 2: IMAGE FORENSICS (Hidden by default) — single image layer; all UI floats on top -->
+            <div id="panel-image" class="absolute inset-0 p-0 opacity-0 pointer-events-none transition-opacity duration-300">
+                <div class="absolute inset-0 overflow-hidden bg-black group">
+                    <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="absolute inset-0 w-full h-full object-cover" alt="Analyzed Image">
+
                     <!-- ELA Heatmap Overlay -->
-                    <div class="absolute inset-0 mix-blend-overlay opacity-80">
+                    <div class="absolute inset-0 mix-blend-overlay opacity-80 pointer-events-none">
                         <div class="absolute top-[20%] right-[30%] w-32 h-32 bg-neon-red blur-2xl rounded-full opacity-60 animate-pulse"></div>
                         <div class="absolute bottom-[40%] left-[20%] w-20 h-20 bg-neon-amber blur-xl rounded-full opacity-40"></div>
                     </div>
-                    
-                    <!-- Detection Boxes -->
-                    <div class="absolute top-[25%] right-[32%] w-24 h-24 border-2 border-neon-red bg-neon-red/10 flex items-start justify-end p-1">
+
+                    <!-- Detection box -->
+                    <div class="absolute top-[25%] right-[32%] w-24 h-24 border-2 border-neon-red bg-neon-red/10 flex items-start justify-end p-1 pointer-events-none z-10">
                         <span class="bg-neon-red text-white text-[8px] px-1 font-bold">CLONED</span>
                     </div>
-                </div>
-                
-                <!-- Sidebar Strip -->
-                <div class="absolute right-0 top-0 bottom-0 w-16 bg-background-900/90 border-l border-white/10 flex flex-col items-center py-4 gap-4 z-20 backdrop-blur-md">
-                    <div class="flex flex-col items-center gap-1">
-                        <div class="w-8 h-8 rounded bg-neon-red/20 border border-neon-red text-neon-red flex items-center justify-center text-[10px] font-bold">98</div>
-                        <span class="text-[8px] text-gray-400 uppercase rotate-0">ELA</span>
+
+                    <!-- Title: same HUD treatment as propagation map (text-sm) -->
+                    <div class="absolute top-3 left-3 z-[35] pointer-events-none max-w-[min(100%,calc(100%-8rem))]">
+                        <h2 class="tl-hud-panel-title font-heading text-sm text-white uppercase tracking-wider flex items-center gap-2">
+                            <span class="tl-hud-panel-title-icon inline-flex items-center justify-center shrink-0">
+                                <i data-lucide="scan-eye" class="w-[14px] h-[14px] text-neon-cyan"></i>
+                            </span>
+                            <span class="font-semibold tracking-wide">Spatial Tampering Map</span>
+                        </h2>
                     </div>
-                    <div class="flex flex-col items-center gap-1">
-                        <div class="w-8 h-8 rounded bg-neon-amber/20 border border-neon-amber text-neon-amber flex items-center justify-center text-[10px] font-bold">65</div>
-                        <span class="text-[8px] text-gray-400 uppercase text-center leading-tight">Noise</span>
-                    </div>
-                    <div class="mt-auto">
-                        <button class="p-2 text-neon-cyan hover:text-white"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
+
+                    <!-- ELA / Noise / Zoom — below panel chrome (fullscreen + drag ~72px) -->
+                    <div class="absolute top-14 right-2.5 z-[35] flex flex-col items-end gap-2 pointer-events-auto">
+                        <div class="flex flex-col items-center gap-1 rounded-lg bg-background-900/88 backdrop-blur-md border border-white/12 px-2.5 py-2 shadow-lg">
+                            <div class="w-8 h-8 rounded bg-neon-red/25 border border-neon-red/80 text-neon-red flex items-center justify-center text-[10px] font-bold">98</div>
+                            <span class="text-[8px] text-gray-300 uppercase tracking-wide">ELA</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 rounded-lg bg-background-900/88 backdrop-blur-md border border-white/12 px-2.5 py-2 shadow-lg">
+                            <div class="w-8 h-8 rounded bg-neon-amber/25 border border-neon-amber/80 text-neon-amber flex items-center justify-center text-[10px] font-bold">65</div>
+                            <span class="text-[8px] text-gray-300 uppercase text-center leading-tight">Noise</span>
+                        </div>
+                        <button type="button" class="tl-panel-image-zoom flex h-9 w-9 items-center justify-center rounded-lg border border-white/14 bg-background-900/88 backdrop-blur-md text-neon-cyan shadow-lg hover:text-white hover:border-neon-cyan/40 transition-colors" aria-label="Zoom image">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
             </div>
 
             <!-- STATE 3: VIDEO DEEPFAKE (Hidden by default) -->
             <div id="panel-video" class="absolute inset-0 flex flex-col p-5 opacity-0 pointer-events-none transition-opacity duration-300 scanline">
-                <div class="flex justify-between items-start mb-2 relative z-10">
-                    <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
-                        <i data-lucide="activity" class="w-4 h-4 text-neon-cyan"></i> Signal Anomaly
-                    </h2>
-                    <div class="flex gap-2">
-                        <span class="w-2 h-2 rounded-full bg-neon-red animate-pulse"></span>
-                        <span class="text-[10px] text-neon-red font-mono">ANOMALY @ 00:14</span>
-                    </div>
-                </div>
-                
-                <div class="flex-1 relative z-10 flex flex-col justify-end">
-                    <!-- Waveform Canvas -->
-                    <div class="h-full w-full relative">
-                        <canvas id="waveformChart"></canvas>
-                        
-                        <!-- Anomaly Highlight Overlay -->
-                        <div class="absolute top-0 bottom-8 left-[35%] w-[15%] bg-neon-red/10 border-l border-r border-neon-red/30 pointer-events-none flex flex-col justify-between py-1">
-                            <span class="text-[8px] text-neon-red bg-black/50 px-1 self-center">AUDIO SPIKE</span>
+                <div id="tl-signal-fs-root" class="tl-signal-fs-root flex-1 relative z-10 flex flex-col min-h-0 gap-2">
+                    <div id="tl-signal-primary-stack" class="tl-signal-primary-stack flex-1 min-h-0 flex flex-col gap-2 overflow-hidden">
+                        <div class="tl-panel-video-header flex items-center mb-0 relative z-10 gap-2 pr-[5.5rem] shrink-0">
+                            <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2 min-w-0 flex-1">
+                                <i data-lucide="activity" class="w-4 h-4 text-neon-cyan shrink-0"></i> Signal Anomaly
+                            </h2>
+                            <button
+                                type="button"
+                                id="tl-signal-fs-btn"
+                                class="shrink-0 flex items-center justify-center w-9 h-9 rounded border border-white/15 bg-background-800/80 text-neon-cyan hover:bg-white/5 hover:border-neon-cyan/40 transition-colors"
+                                title="Fullscreen — details & legend"
+                                aria-label="Fullscreen signal anomaly panel"
+                            >
+                                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                            </button>
+                            <div data-tl-video-anomaly-badge="1" class="tl-panel-video-anomaly-badge flex gap-2 items-center shrink-0">
+                                <span class="w-2 h-2 rounded-full bg-neon-red animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.9)]"></span>
+                                <span class="text-[10px] text-neon-red font-mono font-semibold tracking-wide">ANOMALY @ 00:14</span>
+                            </div>
+                        </div>
+                        <div id="tl-signal-main-column" class="tl-signal-main-column flex-1 min-h-0 flex flex-col gap-2 overflow-hidden">
+                        <div id="tl-signal-audio-anchor" class="shrink-0"></div>
+
+                        <!-- Compact: single line + dot, aligned to chart flagged band (dashboard only) -->
+                        <div class="tl-signal-compact-timeline shrink-0 rounded-md border border-white/10 bg-background-900/70 px-2 py-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[9px] font-mono text-gray-500 tabular-nums w-7 shrink-0">0:00</span>
+                                <div
+                                    id="tl-signal-compact-rail"
+                                    class="flex-1 relative h-1 rounded-full bg-white/[0.08] overflow-visible min-w-0"
+                                    role="presentation"
+                                >
+                                    <div class="absolute inset-y-0 left-0 w-[32%] rounded-l-full bg-gradient-to-r from-cyan-500/30 to-cyan-500/12"></div>
+                                    <div class="absolute inset-y-0 left-[32%] w-[30%] bg-gradient-to-r from-red-500/50 to-red-500/28"></div>
+                                    <div class="absolute inset-y-0 left-[62%] right-0 rounded-r-full bg-gradient-to-r from-cyan-500/12 to-transparent"></div>
+                                    <div
+                                        id="tl-signal-compact-dot"
+                                        class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-amber-200/40 shadow-[0_0_10px_rgba(251,191,36,0.9)] pointer-events-none z-10 transition-[left] duration-100 ease-linear"
+                                        style="left: 0%;"
+                                        aria-hidden="true"
+                                    ></div>
+                                </div>
+                                <span id="tl-signal-compact-duration" class="text-[9px] font-mono text-gray-500 tabular-nums w-10 text-right shrink-0">—</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 min-h-0 flex flex-col rounded-lg border border-white/10 bg-background-950/85 overflow-hidden shadow-inner">
+                            <div class="flex-1 min-h-[120px] relative">
+                                <canvas id="waveformChart" class="block w-full h-full"></canvas>
+                                <div class="absolute inset-0 pointer-events-none flex flex-col justify-end pb-2 px-2">
+                                    <div class="absolute left-[32%] right-[38%] top-2 bottom-2 rounded-md bg-gradient-to-b from-red-500/20 via-red-500/10 to-transparent border-x border-red-400/35">
+                                        <div class="absolute -top-0.5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                                            <span class="whitespace-nowrap px-2 py-0.5 rounded-md bg-red-950/92 border border-red-500/45 text-[9px] text-red-100 font-mono shadow-lg">
+                                                Δ vs baseline +62%
+                                            </span>
+                                            <span class="text-[8px] uppercase tracking-wider text-red-300/80">Flagged segment</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tl-signal-chart-footer shrink-0 border-t border-white/10 bg-background-900/95">
+                                <div class="h-9 flex items-center gap-2 px-3">
+                                    <span class="text-[9px] font-mono text-amber-200/80 tabular-nums w-8 shrink-0">0:00</span>
+                                    <div id="tl-signal-timeline-rail" class="flex-1 relative h-2 rounded-full bg-white/[0.06] overflow-visible min-w-0">
+                                        <div class="absolute inset-y-0 left-0 w-[32%] rounded-l-full bg-gradient-to-r from-cyan-500/25 to-cyan-500/10"></div>
+                                        <div class="absolute inset-y-0 left-[32%] w-[30%] bg-gradient-to-r from-red-500/45 to-red-500/25"></div>
+                                        <div class="absolute inset-y-0 left-[62%] right-0 rounded-r-full bg-gradient-to-r from-cyan-500/10 to-transparent"></div>
+                                        <div class="absolute top-1/2 -translate-y-1/2 left-[32%] w-px h-3 bg-red-400/90 pointer-events-none" title="Flagged band start"></div>
+                                        <div class="absolute top-1/2 -translate-y-1/2 left-[62%] w-px h-3 bg-red-400/90 pointer-events-none" title="Flagged band end"></div>
+                                        <div
+                                            id="tl-signal-timeline-playhead"
+                                            class="absolute top-1/2 -translate-y-1/2 w-0.5 h-4 -ml-px rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.85)] pointer-events-none z-10 transition-[left] duration-100 ease-linear"
+                                            style="left: 0%;"
+                                            aria-hidden="true"
+                                        ></div>
+                                    </div>
+                                    <span id="tl-signal-timeline-duration" class="text-[9px] font-mono text-gray-500 tabular-nums w-10 text-right shrink-0">—:—</span>
+                                </div>
+                                <p class="px-3 pb-2 text-[8px] text-gray-600 leading-tight">
+                                    Amber marker = playback position (same scale as bars). Red band = suspicious window (demo). Starts muted — press play to hear the extract.
+                                </p>
+                            </div>
+                        </div>
                         </div>
                     </div>
-                    
-                    <!-- Timeline Scrubber -->
-                    <div class="h-8 bg-background-800 border-t border-white/10 mt-2 relative flex items-center px-2">
-                        <div class="absolute left-[35%] top-0 bottom-0 w-0.5 bg-neon-red z-20">
-                            <div class="absolute -top-1 -left-1 w-2.5 h-2.5 bg-neon-red rotate-45"></div>
+
+                    <aside id="tl-signal-fullscreen-notes" class="tl-signal-fullscreen-notes rounded-lg border border-white/10 bg-background-800/50 p-3 mt-2">
+                        <h3 class="font-heading text-[10px] uppercase tracking-wider text-gray-300 mb-2">Signal anomaly (audio only)</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-3">
+                            This panel is scored separately from <strong class="text-gray-300 font-medium">Frame Anomaly</strong>: suspicious visuals do not imply a compromised soundtrack, and vice versa.
+                        </p>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-3">
+                            Bars show relative energy per time slice on a demo timeline. The compact line above the chart stays aligned with that scale so you can see where playback sits versus the flagged band.
+                        </p>
+                        <div class="flex flex-wrap gap-3 text-[9px] text-gray-400 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-cyan-200/90">
+                                <span class="w-2 h-2 rounded-sm bg-cyan-500/85 ring-1 ring-cyan-400/40" aria-hidden="true"></span>
+                                Within baseline
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-red-200/90">
+                                <span class="w-2 h-2 rounded-sm bg-red-500/85 ring-1 ring-red-400/35" aria-hidden="true"></span>
+                                Elevated / flagged
+                            </span>
                         </div>
-                        <!-- Frames -->
-                        <div class="flex-1 flex justify-between gap-0.5 h-4 opacity-50">
-                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
-                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
-                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
-                            <div class="flex-1 bg-neon-red rounded-sm"></div> <!-- Bad Frame -->
-                            <div class="flex-1 bg-neon-red rounded-sm"></div> <!-- Bad Frame -->
-                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
-                            <div class="flex-1 bg-gray-600 rounded-sm"></div>
-                        </div>
-                    </div>
+                        <p class="text-[10px] text-gray-500">While playing, the demo loops the flagged slice only. Nothing auto-plays.</p>
+                    </aside>
                 </div>
             </div>
 
@@ -439,41 +515,42 @@
 
     </main>
 
-    <!-- Floating Chatbot -->
-    <div class="fixed bottom-6 right-6 z-50">
-        <button onclick="toggleChat()" class="w-14 h-14 rounded-full bg-neon-cyan hover:bg-cyan-400 text-background-900 shadow-[0_0_20px_rgba(6,182,212,0.6)] flex items-center justify-center transition-all hover:scale-105 group relative">
-            <i data-lucide="message-square" class="w-6 h-6 fill-current"></i>
-            <span class="absolute right-0 top-0 flex h-3 w-3">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-neon-red"></span>
-            </span>
-        </button>
-        
-        <!-- Chat Panel -->
-        <div id="chat-panel" class="hidden absolute bottom-20 right-0 w-80 h-96 bg-background-800/95 backdrop-blur-xl border border-white/10 rounded-large shadow-2xl flex flex-col overflow-hidden transform origin-bottom-right transition-all">
-            <div class="p-4 border-b border-white/10 bg-background-900/50 flex justify-between items-center">
-                <span class="font-heading font-bold text-white flex items-center gap-2">
+    <!-- Chat overlay + FAB (wired in DashboardBase initTruthBotChat) -->
+    <div id="tl-chat-overlay" class="tl-chat-overlay fixed inset-0 z-[13000] pointer-events-none" aria-hidden="true">
+        <div class="tl-chat-backdrop absolute inset-0 bg-[#070712]/80 backdrop-blur-sm opacity-0 transition-opacity duration-200" data-tl-chat-backdrop="1" aria-hidden="true"></div>
+        <div id="chat-panel" class="tl-chat-panel absolute bottom-24 right-6 left-auto top-auto w-[min(calc(100vw-2rem),22rem)] h-[min(calc(100vh-7rem),26rem)] max-h-[32rem] bg-background-800/96 backdrop-blur-xl border border-white/15 rounded-large shadow-[0_24px_64px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden opacity-0 scale-95 translate-y-2 transition-all duration-200 origin-bottom-right pointer-events-auto">
+            <div class="p-3.5 border-b border-white/10 bg-background-900/60 flex justify-between items-center gap-2 shrink-0">
+                <span class="font-heading text-sm font-bold text-white flex items-center gap-2">
                     <i data-lucide="bot" class="w-4 h-4 text-neon-cyan"></i> TruthBot AI
                 </span>
-                <button onclick="toggleChat()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <button type="button" data-tl-chat-close="1" class="text-gray-400 hover:text-white p-1 rounded-md hover:bg-white/5" aria-label="Close chat"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <div class="flex-1 p-4 overflow-y-auto space-y-3">
+            <div class="flex-1 min-h-0 p-4 overflow-y-auto space-y-3">
                 <div class="flex gap-2">
                     <div class="w-6 h-6 rounded bg-neon-cyan/20 flex items-center justify-center shrink-0">
                         <i data-lucide="bot" class="w-3 h-3 text-neon-cyan"></i>
                     </div>
-                    <div class="bg-white/5 p-2 rounded-lg rounded-tl-none text-xs text-gray-200">
+                    <div class="bg-white/5 p-2 rounded-lg rounded-tl-none text-xs text-gray-200 leading-relaxed">
                         I've analyzed the content. The text shows strong indicators of AI generation (92%), specifically using patterns common to GPT-4 models. The sentiment is artificially amplified to evoke fear.
                     </div>
                 </div>
             </div>
-            <div class="p-3 border-t border-white/10">
+            <div class="p-3 border-t border-white/10 shrink-0 bg-background-900/40">
                 <div class="relative">
-                    <input type="text" placeholder="Ask about the analysis..." class="w-full bg-background-900 border border-white/10 rounded px-3 py-2 text-xs text-white focus:border-neon-cyan/50 focus:outline-none">
-                    <button class="absolute right-2 top-1.5 text-neon-cyan hover:text-white"><i data-lucide="send" class="w-3 h-3"></i></button>
+                    <input type="text" placeholder="Ask about the analysis..." class="w-full bg-background-900 border border-white/10 rounded-lg px-3 py-2 pr-9 text-xs text-white focus:border-neon-cyan/50 focus:outline-none">
+                    <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-neon-cyan hover:text-white p-1" aria-label="Send"><i data-lucide="send" class="w-3.5 h-3.5"></i></button>
                 </div>
             </div>
         </div>
+    </div>
+    <div class="fixed bottom-6 right-6 z-[13001]">
+        <button type="button" data-tl-chat-fab="1" class="w-14 h-14 rounded-full bg-neon-cyan hover:bg-cyan-400 text-background-900 shadow-[0_0_20px_rgba(6,182,212,0.6)] flex items-center justify-center transition-all hover:scale-105 group relative" aria-label="Open chat" aria-expanded="false">
+            <i data-lucide="message-square" class="w-6 h-6 fill-current"></i>
+            <span class="absolute right-0 top-0 flex h-3 w-3 pointer-events-none">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-neon-red"></span>
+            </span>
+        </button>
     </div>
 
     <script>
@@ -503,11 +580,6 @@
 
             // 3. Update Shared Charts Data (Simulation)
             updateChartsForMode(mode);
-        }
-
-        function toggleChat() {
-            const panel = document.getElementById('chat-panel');
-            panel.classList.toggle('hidden');
         }
 
         // --- CHART CONFIGURATION ---

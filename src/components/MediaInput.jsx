@@ -86,7 +86,7 @@ export default function MediaInput({ onAnalyze }) {
   }
 
   return (
-    <div className="w-full max-w-2xl">
+    <div className="w-full max-w-2xl mx-auto">
       <div
         className="rounded-large p-1 input-glow transition-all duration-300"
         style={{
@@ -144,7 +144,7 @@ export default function MediaInput({ onAnalyze }) {
               value={urlValue}
               onChange={(e) => setUrlValue(e.target.value)}
               type="text"
-              className="flex-1 bg-transparent outline-none text-sm font-medium placeholder-slate-600 text-white"
+              className="flex-1 bg-transparent outline-none text-sm font-normal placeholder-slate-600 text-white"
               placeholder="Paste a link — article, YouTube video, or image link..."
             />
           </div>
@@ -157,7 +157,7 @@ export default function MediaInput({ onAnalyze }) {
               value={textValue}
               onChange={(e) => setTextValue(e.target.value)}
               rows={5}
-              className="w-full bg-transparent outline-none text-sm font-medium placeholder-slate-600 text-white resize-none"
+              className="w-full bg-transparent outline-none text-sm font-normal placeholder-slate-600 text-white resize-none"
               placeholder="Paste a claim or article text..."
               style={{ lineHeight: 1.5 }}
             />

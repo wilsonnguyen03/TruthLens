@@ -4,8 +4,13 @@
  */
 import React, { useEffect, useState } from 'react';
 
-export default function LoadingOverlay({ visible, messages, progressDurationMs = 4000 }) {
+export default function LoadingOverlay({ visible, messages, progressDurationMs = 4000, blurredBackdrop = false }) {
   const [messageIndex, setMessageIndex] = useState(0);
+
+  useEffect(() => {
+    document.body.classList.toggle('tl-loading-open', !!visible);
+    return () => document.body.classList.remove('tl-loading-open');
+  }, [visible]);
 
   useEffect(() => {
     if (!visible) return;
@@ -23,7 +28,7 @@ export default function LoadingOverlay({ visible, messages, progressDurationMs =
   const message = messages?.[messageIndex] ?? 'Scanning...';
 
   return (
-    <div className="loading-overlay" role="status" aria-live="polite">
+    <div className={['loading-overlay', blurredBackdrop ? 'loading-overlay--blur' : ''].join(' ')} role="status" aria-live="polite">
       <div className="loading-inner">
         <div className="loading-ring" />
         <div className="loading-message">{message}</div>

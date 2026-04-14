@@ -15,6 +15,7 @@ import LoadingScreen from './pages/LoadingScreen.jsx';
 import DashboardText from './pages/DashboardText.jsx';
 import DashboardImage from './pages/DashboardImage.jsx';
 import DashboardVideo from './pages/DashboardVideo.jsx';
+import HomeUnified from './pages/HomeUnified.jsx';
 
 /**
  * Application routes. All dashboard variants share `DashboardBase` + embedded Main Screen HTML.
@@ -22,7 +23,8 @@ import DashboardVideo from './pages/DashboardVideo.jsx';
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<LandingPage />} />
+      <Route path="/" element={<HomeUnified />} />
+      <Route path="/legacy" element={<LandingPage />} />
       <Route path="/loading" element={<LoadingScreen />} />
       <Route path="/dashboard/text" element={<DashboardText />} />
       <Route path="/dashboard/image" element={<DashboardImage />} />
