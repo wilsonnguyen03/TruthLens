@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import LoadingOverlay from '../components/LoadingOverlay.jsx';
+import { isPrototypeDemo } from '../config/truthlensMode.js';
 import { detectMediaType, getTypeProcessingDurationMs } from '../utils/detectMediaType.js';
 import { useAnalysis } from '../context/AnalysisContext.jsx';
 import DashboardBase, { showOnlyPanel } from './DashboardBase.jsx';
@@ -49,13 +50,19 @@ export default function LoadingScreen() {
     console.log('[TruthLens] Detected input type:', detected);
 
     const t = window.setTimeout(() => {
+      if (isPrototypeDemo) {
+        navigate('/demo', {
+          replace: true,
+          state: { mediaType: detected.kind },
+        });
+        return;
+      }
       const target =
         detected.kind === 'image'
           ? '/dashboard/image'
           : detected.kind === 'video'
             ? '/dashboard/video'
             : '/dashboard/text';
-
       navigate(target, {
         replace: true,
         state: {},

@@ -9,7 +9,9 @@ import jsPDF from 'jspdf';
  */
 import dashboardRaw from '../../Main Screen/index.html?raw';
 import MediaInput from '../components/MediaInput.jsx';
+import { isPrototypeDemo } from '../config/truthlensMode.js';
 import { useAnalysis } from '../context/AnalysisContext.jsx';
+import { detectMediaType } from '../utils/detectMediaType.js';
 
 function stripScriptsFromBody(html) {
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -66,19 +68,49 @@ export function showOnlyPanel(kind) {
       panel.classList.add('opacity-0', 'pointer-events-none');
     }
   });
+  // Scanline pseudo-layer reads as a “filter” over the signal panel; remove for video mode.
+  if (kind === 'video') {
+    document.getElementById('panel-video')?.classList.remove('scanline');
+  }
 }
 
 export function initLucide() {
   window?.lucide?.createIcons?.();
 }
 
-function initPropagationMap() {
-  const mapPanelSection = Array.from(document.querySelectorAll('section')).find((s) =>
-    s.textContent?.includes('Propagation Map'),
-  );
-  const mapViewport = mapPanelSection?.querySelector('.map-bg');
-  if (!mapViewport) return () => {};
+/**
+ * @typedef {{
+ *   nodes: Array<{ id: string; lat: number; lng: number; title: string; popupHtml?: string; kind?: 'origin' | 'normal' }>;
+ *   edges?: Array<{ from: string; to: string }>;
+ *   heat?: Array<{ lat: number; lng: number; reach: number; activity: 'Extreme' | 'High' | 'Moderate' }>;
+ * }} TLPropagationDataset
+ */
 
+function tlActivityMultiplier(activity) {
+  if (activity === 'Extreme') return 1.25;
+  if (activity === 'High') return 1.1;
+  return 1.0;
+}
+
+function tlActivityColor(activity) {
+  if (activity === 'Extreme') return '#ef4444';
+  if (activity === 'High') return '#f59e0b';
+  return '#06b6d4';
+}
+
+function createMapHost(container) {
+  container.innerHTML = `
+      <div class="tl-map-host">
+        <div class="tl-leaflet-map" data-tl-leaflet-map="1"></div>
+        <div class="tl-map-controls">
+          <button type="button" class="tl-map-btn" data-tl-zoom-in="1">+</button>
+          <button type="button" class="tl-map-btn" data-tl-zoom-out="1">−</button>
+        </div>
+      </div>
+    `;
+}
+
+function buildDefaultPropagationDataset() {
   const nodeData = [
     { id: 'origin', label: 'Origin Upload', platform: 'Local', handle: '@you', posted: 'Now', reach: '—' },
     { id: 'botnet', label: 'Bot Amplifier', platform: 'X', handle: '@BotNet_Alpha', posted: '2m ago', reach: '1.2M' },
@@ -111,16 +143,38 @@ function initPropagationMap() {
     { lat: 48.85, lng: 2.35 },
   ];
 
-  function createMapHost(container) {
-    container.innerHTML = `
-      <div class="tl-map-host">
-        <div class="tl-leaflet-map" data-tl-leaflet-map="1"></div>
-        <div class="tl-map-controls">
-          <button type="button" class="tl-map-btn" data-tl-zoom-in="1">+</button>
-          <button type="button" class="tl-map-btn" data-tl-zoom-out="1">−</button>
-        </div>
-      </div>
-    `;
+  const nodes = basePoints.map((p, i) => {
+    const d = nodeData[i];
+    return {
+      id: d.id,
+      lat: p.lat,
+      lng: p.lng,
+      title: d.label,
+      kind: i === 0 ? 'origin' : 'normal',
+      popupHtml: `<div style="font-size:12px;">
+            <strong>${d.label}</strong><br/>
+            Platform: ${d.platform}<br/>
+            Handle: ${d.handle}<br/>
+            Posted: ${d.posted}<br/>
+            Reach: ${d.reach}
+          </div>`,
+    };
+  });
+
+  const idByIndex = nodes.map((n) => n.id);
+  return /** @type {TLPropagationDataset} */ ({
+    nodes,
+    edges: edges.map(([a, b]) => ({ from: idByIndex[a], to: idByIndex[b] })),
+  });
+}
+
+export function mountLeafletPropagationMap(container, dataset) {
+  if (!container) return () => {};
+  // Dispose any existing mount.
+  try {
+    container.__tlPropagationCleanup?.();
+  } catch {
+    /* ignore */
   }
 
   let cancelled = false;
@@ -131,17 +185,38 @@ function initPropagationMap() {
     if (cancelled) return;
     const L = leafletModule.default;
 
-    function mountLeaflet(container) {
+    function createNodeIcon(kind = 'normal') {
+      const cls = kind === 'origin' ? 'tl-node tl-node-origin' : 'tl-node';
+      return L.divIcon({
+        className: '',
+        html: `<span class="${cls}"><span class="tl-node-core"></span></span>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+      });
+    }
+
+    function createArrowIcon() {
+      return L.divIcon({
+        className: '',
+        html: '<span class="tl-edge-arrow">▶</span>',
+        iconSize: [14, 14],
+        iconAnchor: [7, 7],
+      });
+    }
+
+    function mountLeaflet() {
       createMapHost(container);
       const mapEl = container.querySelector('[data-tl-leaflet-map]');
       const map = L.map(mapEl, {
         worldCopyJump: true,
         zoomControl: false,
         attributionControl: false,
-        // Min zoom is computed dynamically to fit world for each container size.
         minZoom: 1,
         maxZoom: 8,
       }).setView([-8, 40], 2);
+
+      mapEl.__tlLeafletMap = map;
+      mapEl.__tlLeaflet = L;
 
       const tile = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
         noWrap: false,
@@ -149,57 +224,58 @@ function initPropagationMap() {
         maxZoom: 20,
       }).addTo(map);
 
-      // Fit full world as the maximum zoom-out level (no white space).
-      const worldBounds = L.latLngBounds(
-        L.latLng(-85, -180),
-        L.latLng(85, 180),
-      );
-
+      const worldBounds = L.latLngBounds(L.latLng(-85, -180), L.latLng(85, 180));
       const fitWorldMinZoom = () => {
-        // Compute the fully zoomed-out world-fit zoom for this container.
         const z = Math.max(1, map.getBoundsZoom(worldBounds, false) - 0.45);
         map.setMinZoom(z);
-        // Always default to full-world zoom-out on initial load/resizes.
         map.setView([0, 0], z, { animate: false });
         map.panInsideBounds(worldBounds, { animate: false });
         map.setMaxBounds(worldBounds);
       };
 
-      // Tile color styling is handled in CSS (.tl-leaflet-map .leaflet-tile-pane)
-      // to keep a single consistent deep-blue palette.
-
       const lineLayers = [];
       const edgeArrowLayers = [];
       const markerLayers = [];
-      const extraMarkerLayers = [];
+      const heatLayers = [];
 
-      function createNodeIcon(kind = 'normal') {
-        const cls = kind === 'origin' ? 'tl-node tl-node-origin' : kind === 'extra' ? 'tl-node tl-node-extra' : 'tl-node';
-        return L.divIcon({
-          className: '',
-          html: `<span class="${cls}"><span class="tl-node-core"></span></span>`,
-          iconSize: [20, 20],
-          iconAnchor: [10, 10],
+      const nodes = dataset?.nodes || [];
+      const byId = new Map(nodes.map((n) => [n.id, n]));
+
+      // Heat layer (plugin-free): translucent circles sized by reach + activity.
+      if (Array.isArray(dataset?.heat) && dataset.heat.length) {
+        const maxReach = Math.max(1, ...dataset.heat.map((h) => Number(h.reach) || 0));
+        dataset.heat.forEach((h) => {
+          const reach = Math.max(0, Number(h.reach) || 0);
+          const base = Math.log10(reach + 10) / Math.log10(maxReach + 10);
+          const eff = Math.min(1, Math.max(0, base * tlActivityMultiplier(h.activity)));
+          const radiusM = 220000 + eff * 980000; // ~220km–1200km
+          const fillOpacity = 0.10 + eff * 0.30;
+          const color = tlActivityColor(h.activity);
+          heatLayers.push(
+            L.circle([h.lat, h.lng], {
+              radius: radiusM,
+              color,
+              opacity: 0.35,
+              weight: 1,
+              fillColor: color,
+              fillOpacity,
+              interactive: false,
+              className: 'tl-propagation-heat',
+            }).addTo(map),
+          );
         });
       }
 
-      function createArrowIcon() {
-        return L.divIcon({
-          className: '',
-          html: '<span class="tl-edge-arrow">▶</span>',
-          iconSize: [14, 14],
-          iconAnchor: [7, 7],
-        });
-      }
-
-      edges.forEach(([a, b]) => {
-        const la = basePoints[a];
-        const lb = basePoints[b];
+      // Edges.
+      (dataset?.edges || []).forEach((e) => {
+        const a = byId.get(e.from);
+        const b = byId.get(e.to);
+        if (!a || !b) return;
         lineLayers.push(
           L.polyline(
             [
-              [la.lat, la.lng],
-              [lb.lat, lb.lng],
+              [a.lat, a.lng],
+              [b.lat, b.lng],
             ],
             {
               color: '#f87171',
@@ -210,10 +286,8 @@ function initPropagationMap() {
             },
           ).addTo(map),
         );
-
-        // Arrow marker near destination to show propagation direction.
         edgeArrowLayers.push(
-          L.marker([lb.lat, lb.lng], {
+          L.marker([b.lat, b.lng], {
             icon: createArrowIcon(),
             interactive: false,
             keyboard: false,
@@ -222,72 +296,20 @@ function initPropagationMap() {
         );
       });
 
-      basePoints.forEach((p, i) => {
-        const d = nodeData[i];
-        const m = L.marker([p.lat, p.lng], {
-          icon: createNodeIcon(i === 0 ? 'origin' : 'normal'),
+      // Markers.
+      nodes.forEach((n) => {
+        const m = L.marker([n.lat, n.lng], {
+          icon: createNodeIcon(n.kind === 'origin' ? 'origin' : 'normal'),
           keyboard: false,
           riseOnHover: true,
-          zIndexOffset: i === 0 ? 600 : 300,
+          zIndexOffset: n.kind === 'origin' ? 800 : 350,
         }).addTo(map);
-
-        m.bindPopup(
-          `<div style="font-size:12px;">
-            <strong>${d.label}</strong><br/>
-            Platform: ${d.platform}<br/>
-            Handle: ${d.handle}<br/>
-            Posted: ${d.posted}<br/>
-            Reach: ${d.reach}
-          </div>`,
-        );
+        if (n.popupHtml) m.bindPopup(n.popupHtml);
         markerLayers.push(m);
       });
 
-      // Extra nodes revealed at higher zoom.
-      const extraPoints = [
-        { lat: -23.55, lng: -46.63 },
-        { lat: 19.43, lng: -99.13 },
-        { lat: 35.68, lng: 51.38 },
-        { lat: 55.75, lng: 37.61 },
-      ];
-      extraPoints.forEach((p, idx) => {
-        const d = nodeData[(idx + 2) % nodeData.length];
-        const m = L.marker([p.lat, p.lng], {
-          icon: createNodeIcon('extra'),
-          keyboard: false,
-          riseOnHover: true,
-          zIndexOffset: 250,
-        });
-        m.bindPopup(
-          `<div style="font-size:12px;">
-            <strong>${d.label}</strong><br/>
-            Platform: ${d.platform}<br/>
-            Handle: ${d.handle}<br/>
-            Posted: ${d.posted}<br/>
-            Reach: ${d.reach}
-          </div>`,
-        );
-        extraMarkerLayers.push(m);
-      });
-
-      function syncZoomExtras() {
-        const z = map.getZoom();
-        if (z >= 4) {
-          extraMarkerLayers.forEach((m) => {
-            if (!map.hasLayer(m)) m.addTo(map);
-          });
-        } else {
-          extraMarkerLayers.forEach((m) => {
-            if (map.hasLayer(m)) map.removeLayer(m);
-          });
-        }
-      }
-      map.on('zoomend', syncZoomExtras);
-      syncZoomExtras();
-
       const plusBtn = container.querySelector('[data-tl-zoom-in]');
       const minusBtn = container.querySelector('[data-tl-zoom-out]');
-
       const zoomIn = (e) => {
         e?.stopPropagation?.();
         map.zoomIn();
@@ -299,7 +321,6 @@ function initPropagationMap() {
       plusBtn?.addEventListener('click', zoomIn);
       minusBtn?.addEventListener('click', zoomOut);
 
-      // Force full size calc after panel render.
       setTimeout(() => {
         map.invalidateSize();
         fitWorldMinZoom();
@@ -310,23 +331,36 @@ function initPropagationMap() {
         map.off('resize', fitWorldMinZoom);
         plusBtn?.removeEventListener('click', zoomIn);
         minusBtn?.removeEventListener('click', zoomOut);
-        map.off('zoomend', syncZoomExtras);
         tile.remove();
+        heatLayers.forEach((l) => l.remove());
         lineLayers.forEach((l) => l.remove());
         edgeArrowLayers.forEach((a) => a.remove());
         markerLayers.forEach((m) => m.remove());
-        extraMarkerLayers.forEach((m) => m.remove());
+        delete mapEl.__tlLeafletMap;
+        delete mapEl.__tlLeaflet;
         map.remove();
       };
     }
 
-    cleanupEmbedded = mountLeaflet(mapViewport);
+    cleanupEmbedded = mountLeaflet();
   })();
 
-  return () => {
+  const cleanup = () => {
     cancelled = true;
     cleanupEmbedded?.();
   };
+  container.__tlPropagationCleanup = cleanup;
+  return cleanup;
+}
+
+function initPropagationMap() {
+  const mapPanelSection = Array.from(document.querySelectorAll('section')).find((s) =>
+    s.textContent?.includes('Propagation Map'),
+  );
+  const mapViewport = mapPanelSection?.querySelector('.map-bg');
+  if (!mapViewport) return () => {};
+  const dataset = buildDefaultPropagationDataset();
+  return mountLeafletPropagationMap(mapViewport, dataset);
 }
 
 export function initChartsOnce(chartsRef) {
@@ -536,8 +570,8 @@ function tuneTopRowLayoutAndSourceIntentPanel() {
     <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
       <i data-lucide="compass" class="w-4 h-4 text-neon-violet"></i> Source Intent & Bias
     </h2>
-    <div class="flex-1 min-h-0 flex flex-col gap-2 overflow-hidden">
-      <div class="relative flex-1 min-h-0 bg-background-800/50 rounded border border-white/10 p-2 overflow-hidden">
+    <div data-tl-source-intent-scroll="1" class="flex-1 min-h-0 flex flex-col gap-2 overflow-hidden">
+      <div data-tl-source-intent-compass="1" class="relative flex-1 min-h-[200px] bg-background-800/50 rounded border border-white/10 p-2 overflow-hidden">
         <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
           <div class="w-full h-[1px] bg-gray-400"></div>
           <div class="h-full w-[1px] bg-gray-400 absolute"></div>
@@ -546,47 +580,83 @@ function tuneTopRowLayoutAndSourceIntentPanel() {
         <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-[8px] text-gray-500 uppercase">Libertarian</span>
         <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[8px] text-gray-500 uppercase -rotate-90">Left</span>
         <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[8px] text-gray-500 uppercase rotate-90">Right</span>
-        <div class="absolute top-[35%] right-[30%] w-3 h-3 bg-neon-violet rounded-full shadow-[0_0_10px_rgba(139,92,246,0.8)] z-10 ring-2 ring-white/20">
+        <div class="absolute top-[10%] right-[8%] w-3 h-3 bg-neon-violet rounded-full shadow-[0_0_10px_rgba(139,92,246,0.8)] z-10 ring-2 ring-white/20">
           <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-background-900 text-[9px] px-1.5 py-0.5 rounded border border-neon-violet/30 text-neon-violet whitespace-nowrap">
-            Right-Auth Lean
+            Authoritarian Right
           </div>
         </div>
       </div>
 
-      <div data-source-intent-bars="1" class="flex-1 min-h-0 bg-background-800/50 rounded border border-white/10 p-3 flex items-center">
+      <div data-tl-source-intent-justification="political" class="hidden rounded border border-white/10 bg-background-900/55 px-3 py-2 text-[11px] text-gray-300 leading-snug">
+        <div class="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Justification</div>
+        <div>
+          The reasoning is well supported by research. The deepfake had a dual objective — to undermine the morale of Ukrainian society and its military, and to persuade the international community of Ukraine's impending defeat. Oxford Academic That is a textbook authoritarian-right operation: nationalist military goals executed through top-down information control. It was described as the first deepfake used in an intentional and broadly deceptive way Euronews — meaning this was not accidental, opportunistic, or grassroots. It was a deliberate, coordinated state-level act.
+        </div>
+      </div>
+
+      <div data-source-intent-bars="1" class="shrink-0 bg-background-800/50 rounded border border-white/10 p-3 flex items-center">
         <div class="w-full space-y-2 text-[10px]">
-          <div class="grid grid-cols-[72px_1fr_38px] items-center gap-2">
-            <span class="text-gray-300 uppercase tracking-wider">Satire</span>
+          <div data-tl-source-intent-row="0" class="grid grid-cols-[72px_1fr_38px] items-center gap-2">
+            <span data-tl-source-intent-label="1" class="text-gray-300 uppercase tracking-wider">Satire</span>
             <div class="h-2 rounded-full bg-slate-700/50 overflow-hidden">
-              <div class="h-full rounded-full bg-cyan-400/90" style="width: 16%;"></div>
+              <div data-tl-source-intent-fill="1" class="h-full rounded-full bg-cyan-400/90" style="width: 16%;"></div>
             </div>
-            <span class="text-right text-cyan-300">16%</span>
+            <span data-tl-source-intent-pct="1" class="text-right text-cyan-300">16%</span>
           </div>
-          <div class="grid grid-cols-[72px_1fr_38px] items-center gap-2">
-            <span class="text-gray-300 uppercase tracking-wider">Clickbait</span>
+          <div data-tl-source-intent-row="1" class="grid grid-cols-[72px_1fr_38px] items-center gap-2">
+            <span data-tl-source-intent-label="1" class="text-gray-300 uppercase tracking-wider">Clickbait</span>
             <div class="h-2 rounded-full bg-slate-700/50 overflow-hidden">
-              <div class="h-full rounded-full bg-amber-400/90" style="width: 33%;"></div>
+              <div data-tl-source-intent-fill="1" class="h-full rounded-full bg-amber-400/90" style="width: 33%;"></div>
             </div>
-            <span class="text-right text-amber-300">33%</span>
+            <span data-tl-source-intent-pct="1" class="text-right text-amber-300">33%</span>
           </div>
-          <div class="grid grid-cols-[72px_1fr_38px] items-center gap-2">
-            <span class="text-gray-300 uppercase tracking-wider">Propaganda</span>
+          <div data-tl-source-intent-row="2" class="grid grid-cols-[72px_1fr_38px] items-center gap-2">
+            <span data-tl-source-intent-label="1" class="text-gray-300 uppercase tracking-wider">Propaganda</span>
             <div class="h-2 rounded-full bg-slate-700/50 overflow-hidden">
-              <div class="h-full rounded-full bg-red-400/90" style="width: 41%;"></div>
+              <div data-tl-source-intent-fill="1" class="h-full rounded-full bg-red-400/90" style="width: 41%;"></div>
             </div>
-            <span class="text-right text-red-300">41%</span>
+            <span data-tl-source-intent-pct="1" class="text-right text-red-300">41%</span>
           </div>
-          <div class="grid grid-cols-[72px_1fr_38px] items-center gap-2">
-            <span class="text-gray-300 uppercase tracking-wider">Organic</span>
+          <div data-tl-source-intent-row="3" class="grid grid-cols-[72px_1fr_38px] items-center gap-2">
+            <span data-tl-source-intent-label="1" class="text-gray-300 uppercase tracking-wider">Organic</span>
             <div class="h-2 rounded-full bg-slate-700/50 overflow-hidden">
-              <div class="h-full rounded-full bg-slate-400/90" style="width: 10%;"></div>
+              <div data-tl-source-intent-fill="1" class="h-full rounded-full bg-slate-400/90" style="width: 10%;"></div>
             </div>
-            <span class="text-right text-slate-300">10%</span>
+            <span data-tl-source-intent-pct="1" class="text-right text-slate-300">10%</span>
           </div>
+        </div>
+      </div>
+
+      <div data-tl-source-intent-justification="percentages" class="hidden rounded border border-white/10 bg-background-900/55 px-3 py-2 text-[11px] text-gray-300 leading-snug">
+        <div class="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Justification</div>
+        <div>
+          Propaganda 78% … Disinformation 17% … Clickbait 3% … Satire 1% …
         </div>
       </div>
     </div>
   `;
+
+  const politicalJustification = sourcePanel.querySelector('[data-tl-source-intent-justification="political"]');
+  const pctJustification = sourcePanel.querySelector('[data-tl-source-intent-justification="percentages"]');
+  const scrollWrap = sourcePanel.querySelector('[data-tl-source-intent-scroll="1"]');
+  if ((politicalJustification || pctJustification) && !sourcePanel.dataset.tlFsJustificationWired) {
+    sourcePanel.dataset.tlFsJustificationWired = '1';
+
+    const sync = () => {
+      const expanded = sourcePanel.classList.contains('tl-panel-fs-section');
+      politicalJustification?.classList.toggle('hidden', !expanded);
+      pctJustification?.classList.toggle('hidden', !expanded);
+      if (scrollWrap) {
+        // In the grid view we keep the panel compact; in fullscreen let the content scroll.
+        scrollWrap.style.overflowY = expanded ? 'auto' : '';
+      }
+    };
+    sync();
+
+    const obs = new MutationObserver(() => sync());
+    obs.observe(sourcePanel, { attributes: true, attributeFilter: ['class'] });
+    sourcePanel.__tlFsJustificationCleanup = () => obs.disconnect();
+  }
 }
 
 function tuneHeaderLayout() {
@@ -701,6 +771,33 @@ function setRibbonSettings(next) {
   }
 }
 
+/**
+ * Undo `.dashboard-shell` theme/brightness filters on preview media so video/image
+ * show in natural colour (native fullscreen already escapes the shell).
+ */
+function applyShellInverseFiltersToMedia(settings) {
+  const b = Number(settings.brightness);
+  const brightness = Number.isFinite(b) ? Math.min(1.3, Math.max(0.7, b)) : 1;
+  const inv = [];
+  if (settings.theme === 'light') inv.push('invert(1)', 'hue-rotate(180deg)');
+  if (brightness !== 1) inv.push(`brightness(${(1 / brightness).toFixed(4)})`);
+  const filterVal = inv.length ? inv.join(' ') : '';
+
+  const img = document.querySelector('#panel-image img');
+  if (img) img.style.filter = filterVal;
+
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  document.querySelectorAll('#truthlens-video-preview, #panel-video video').forEach((el) => {
+    // If the user enters native video fullscreen, always show raw video (no CSS filter).
+    el.style.filter = fsEl === el ? '' : filterVal;
+  });
+}
+
+/** Call after injecting preview `<video>` (frame anomaly) so ribbon filters are compensated. */
+export function syncMediaPreviewFiltersForShell() {
+  applyShellInverseFiltersToMedia(getRibbonSettings());
+}
+
 function applyCustomizeSettings(settings) {
   const shell = document.querySelector('.dashboard-shell');
   if (shell) {
@@ -712,16 +809,7 @@ function applyCustomizeSettings(settings) {
     shell.style.filter = parts.join(' ');
   }
 
-  // Keep the spatial tampering image true-color regardless of theme/brightness filters.
-  const img = document.querySelector('#panel-image img');
-  if (img) {
-    const b = Number(settings.brightness);
-    const brightness = Number.isFinite(b) ? Math.min(1.3, Math.max(0.7, b)) : 1;
-    const inv = [];
-    if (settings.theme === 'light') inv.push('invert(1)', 'hue-rotate(180deg)');
-    if (brightness !== 1) inv.push(`brightness(${(1 / brightness).toFixed(4)})`);
-    img.style.filter = inv.length ? inv.join(' ') : '';
-  }
+  applyShellInverseFiltersToMedia(settings);
 
   const grid = document.querySelector('main.grid');
   if (grid) {
@@ -1833,6 +1921,19 @@ export default function DashboardBase({ children, onReady }) {
       cleanupMap?.();
       cleanupCharts?.();
       cleanupNewAnalysis?.();
+      // StrictMode remount: child `onReady` may replace nodes (e.g. removes `#detectionChart`).
+      // Clear host + `tlMounted` so the next mount reinjects fresh HTML and video setup can find canvases again.
+      if (legacyHostRef.current) {
+        try {
+          legacyHostRef.current
+            .querySelectorAll('main.grid > section')
+            .forEach((section) => section?.__tlFsJustificationCleanup?.());
+        } catch {
+          /* ignore */
+        }
+        legacyHostRef.current.innerHTML = '';
+        legacyHostRef.current.removeAttribute('data-tl-mounted');
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -1850,7 +1951,10 @@ export default function DashboardBase({ children, onReady }) {
     setDetected(null);
     setAnalysisInput(payload);
     closeNewAnalysis();
-    navigate('/loading', { state: {} });
+    navigate(
+      '/loading',
+      isPrototypeDemo ? { state: { mediaType: detectMediaType(payload).kind } } : { state: {} },
+    );
   }
 
   return (

@@ -5,7 +5,9 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import MediaInput from '../components/MediaInput.jsx';
+import { isPrototypeDemo } from '../config/truthlensMode.js';
 import { useAnalysis } from '../context/AnalysisContext.jsx';
+import { detectMediaType } from '../utils/detectMediaType.js';
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -20,9 +22,7 @@ export default function LandingPage() {
     setAnalysisInput(payload);
 
     // Navigate to a dedicated loading screen first.
-    navigate('/loading', {
-      state: {},
-    });
+    navigate('/loading', isPrototypeDemo ? { state: { mediaType: detectMediaType(payload).kind } } : { state: {} });
   }
 
   return (

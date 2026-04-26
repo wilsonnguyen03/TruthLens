@@ -12,7 +12,13 @@ import {
   DEMO_SUSPICIOUS_SEGMENT,
   DEMO_VIDEO_SRC,
 } from '../config/videoDemo.js';
-import DashboardBase, { hideModeTabs, initLucide, initPanelReorder, showOnlyPanel } from './DashboardBase.jsx';
+import DashboardBase, {
+  hideModeTabs,
+  initLucide,
+  initPanelReorder,
+  showOnlyPanel,
+  syncMediaPreviewFiltersForShell,
+} from './DashboardBase.jsx';
 import { useAnalysis } from '../context/AnalysisContext.jsx';
 
 function buildFrameStripCellsHtml() {
@@ -371,6 +377,7 @@ export default function DashboardVideo() {
     syncSignalAnomalyBadge();
     initPanelReorder();
     initLucide();
+    syncMediaPreviewFiltersForShell();
 
     const video = document.getElementById('truthlens-video-preview');
     const playhead = document.getElementById('tl-frame-strip-playhead');

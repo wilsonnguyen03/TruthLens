@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import DashboardBase, { hideModeTabs, initLucide, setNewAnalysisButtonVisible, showOnlyPanel } from './DashboardBase.jsx';
 import MediaInput from '../components/MediaInput.jsx';
+import { isPrototypeDemo } from '../config/truthlensMode.js';
 import { useAnalysis } from '../context/AnalysisContext.jsx';
 import { detectMediaType } from '../utils/detectMediaType.js';
 
@@ -50,8 +51,10 @@ export default function HomeUnified() {
     setNewAnalysisButtonVisible(true);
     setInputVisible(false);
 
-    // Use the original flow: dedicated loading screen -> classic dashboard route.
-    navigate('/loading', { state: {} });
+    navigate(
+      '/loading',
+      isPrototypeDemo ? { state: { mediaType: d.kind } } : { state: {} },
+    );
   }
 
   return (

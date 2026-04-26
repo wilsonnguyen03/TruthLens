@@ -15,6 +15,7 @@ import LoadingScreen from './pages/LoadingScreen.jsx';
 import DashboardText from './pages/DashboardText.jsx';
 import DashboardImage from './pages/DashboardImage.jsx';
 import DashboardVideo from './pages/DashboardVideo.jsx';
+import DashboardDemo from './pages/DashboardDemo.jsx';
 import HomeUnified from './pages/HomeUnified.jsx';
 
 /**
@@ -29,6 +30,7 @@ export default function App() {
       <Route path="/dashboard/text" element={<DashboardText />} />
       <Route path="/dashboard/image" element={<DashboardImage />} />
       <Route path="/dashboard/video" element={<DashboardVideo />} />
+      <Route path="/demo" element={<DashboardDemo />} />
       <Route path="/dashboard" element={<Navigate to="/" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

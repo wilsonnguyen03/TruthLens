@@ -6,7 +6,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
+    "start": "vite",
+    "dev:prototype": "vite --mode prototype",
+    "start:prototype": "vite --mode prototype",
     "build": "vite build",
+    "build:prototype": "vite build --mode prototype",
     "preview": "vite preview"
   },
   "keywords": [],
