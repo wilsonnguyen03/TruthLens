@@ -4,10 +4,13 @@ node_modules/
 # Build output
 dist/
 
-# Local env / secrets (API keys for future detection backends)
+# API keys & secrets — never commit real values; Vite loads these automatically
 .env
 .env.local
 .env.*.local
+.env.development.local
+.env.production.local
+.env.prototype.local
 
 # Logs & debug
 npm-debug.log*

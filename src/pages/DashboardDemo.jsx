@@ -956,7 +956,7 @@ function installDemoGooglePropagationMap({ panelTitle, dataset }) {
   if (!apiKey) {
     errorBanner.style.display = '';
     errorBanner.innerHTML =
-      '<div class="text-gray-400 uppercase tracking-wider mb-0.5">Google Maps</div><div><strong>Missing `VITE_GOOGLE_MAPS_API_KEY`</strong> (Vite env not loaded). Restart `npm run dev:prototype` after editing `.env.prototype`.</div>';
+      '<div class="text-gray-400 uppercase tracking-wider mb-0.5">Google Maps</div><div><strong>Missing <code>VITE_GOOGLE_MAPS_API_KEY</code></strong>. Add it to a gitignored file (e.g. <code>.env.prototype.local</code> or <code>.env.local</code>), then restart <code>npm run dev:prototype</code>.</div>';
     return () => {
       cleanupMap();
     };
