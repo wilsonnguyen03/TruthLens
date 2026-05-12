@@ -24,6 +24,7 @@ function getLucideIconForFile(file) {
 export default function MediaInput({ onAnalyze }) {
   const [activeTab, setActiveTab] = useState('file'); // file | text | url
   const [isDragging, setIsDragging] = useState(false);
+  const [revealMode, setRevealMode] = useState('guided');
 
   const fileInputRef = useRef(null);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -76,12 +77,17 @@ export default function MediaInput({ onAnalyze }) {
     if (fileInputRef.current) fileInputRef.current.value = '';
   }
 
+  const hasAnyInput =
+    selectedFile instanceof File || (textValue || '').trim().length > 0 || (urlValue || '').trim().length > 0;
+
   function handleAnalyseClick() {
+    if (!hasAnyInput) return;
     onAnalyze?.({
       inputType: activeTab,
       file: selectedFile,
       text: textValue,
       url: urlValue,
+      revealMode,
     });
   }
 
@@ -256,19 +262,61 @@ export default function MediaInput({ onAnalyze }) {
         )}
       </div>
 
+      <div
+        className="mt-3 px-1 py-2 rounded-large space-y-2"
+        style={{ background: 'rgba(2,6,23,0.35)', border: '1px solid rgba(148,163,184,0.12)' }}
+      >
+        <div className="text-[10px] uppercase tracking-wider px-1" style={{ color: '#64748b' }}>
+          Results layout
+        </div>
+        <div className="flex gap-1">
+          <button
+            type="button"
+            onClick={() => setRevealMode('guided')}
+            className="flex-1 py-2 rounded-small text-xs font-medium transition-all duration-200 text-left px-2"
+            style={{
+              background: revealMode === 'guided' ? 'rgba(59,130,246,0.22)' : 'rgba(15,23,42,0.72)',
+              border: revealMode === 'guided' ? '1px solid rgba(96,165,250,0.5)' : '1px solid rgba(148,163,184,0.18)',
+              color: revealMode === 'guided' ? '#bfdbfe' : '#94a3b8',
+            }}
+          >
+            Step-by-step
+            <span className="block text-[10px] font-normal mt-0.5 opacity-80">One panel + short explanation</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setRevealMode('allAtOnce')}
+            className="flex-1 py-2 rounded-small text-xs font-medium transition-all duration-200 text-left px-2"
+            style={{
+              background: revealMode === 'allAtOnce' ? 'rgba(59,130,246,0.22)' : 'rgba(15,23,42,0.72)',
+              border: revealMode === 'allAtOnce' ? '1px solid rgba(96,165,250,0.5)' : '1px solid rgba(148,163,184,0.18)',
+              color: revealMode === 'allAtOnce' ? '#bfdbfe' : '#94a3b8',
+            }}
+          >
+            All at once
+            <span className="block text-[10px] font-normal mt-0.5 opacity-80">Dashboard fills in as data arrives</span>
+          </button>
+        </div>
+      </div>
+
       <button
         type="button"
         className="w-full mt-3 py-3.5 rounded-large font-heading font-semibold text-sm text-white transition-all duration-200 flex items-center justify-center gap-2"
         style={{
-          background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
-          boxShadow: '0 4px 24px rgba(37,99,235,0.3)',
+          background: hasAnyInput ? 'linear-gradient(135deg, #2563eb, #1d4ed8)' : 'rgba(59,130,246,0.18)',
+          boxShadow: hasAnyInput ? '0 4px 24px rgba(37,99,235,0.3)' : 'none',
+          opacity: hasAnyInput ? 1 : 0.65,
+          cursor: hasAnyInput ? 'pointer' : 'not-allowed',
         }}
+        disabled={!hasAnyInput}
         onClick={handleAnalyseClick}
         onMouseOver={(e) => {
+          if (!hasAnyInput) return;
           e.currentTarget.style.boxShadow = '0 8px 32px rgba(37,99,235,0.45)';
           e.currentTarget.style.transform = 'translateY(-1px)';
         }}
         onMouseOut={(e) => {
+          if (!hasAnyInput) return;
           e.currentTarget.style.boxShadow = '0 4px 24px rgba(37,99,235,0.3)';
           e.currentTarget.style.transform = 'translateY(0)';
         }}

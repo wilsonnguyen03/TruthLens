@@ -528,8 +528,8 @@ main.grid > section {
 }
 
 section.tl-panel-dragging {
-  opacity: 0.72;
   outline: 1px dashed rgba(6, 182, 212, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(6, 182, 212, 0.25);
 }
 
 section.tl-panel-drop-target {

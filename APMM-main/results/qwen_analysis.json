@@ -1,0 +1,172 @@
+[
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/original/000.mp4",
+    "label": 0,
+    "manipulation_type": "real",
+    "score": 0.623,
+    "verdict": "uncertain",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "UNCERTAIN",
+      "technical_explanation": "The system detected no specific manipulation artifacts or forensic signals that confirm tampering, but the manipulation confidence score of 62.3% indicates a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies suggest the video may be authentic, but the uncertainty threshold is not sufficiently low to rule out subtle edits.",
+      "user_explanation": "This video might be real, but there\u2019s not enough evidence to be sure. The system couldn\u2019t find clear signs of editing, but it also didn\u2019t find strong proof that it\u2019s untouched.",
+      "provenance": "The video likely originated as a real recording, but may have undergone minor post-processing or re-encoding without obvious tampering.",
+      "confidence_note": "The system is moderately confident (62.3%) that the video may have been manipulated, but no specific manipulation types were detected, leaving the verdict inconclusive.",
+      "recommended_action": "Flag for manual review \u2014 result is inconclusive"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/original/002.mp4",
+    "label": 0,
+    "manipulation_type": "real",
+    "score": 0.5955,
+    "verdict": "uncertain",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "UNCERTAIN",
+      "technical_explanation": "The system detected no specific manipulation artifacts or forensic signals indicating tampering, but the manipulation confidence score of 59.6% suggests a moderate likelihood of alteration. The absence of flagged manipulation types and lack of face-specific anomalies does not confirm authenticity, leaving the verdict inconclusive.",
+      "user_explanation": "The video doesn\u2019t show obvious signs of being edited, but the system isn\u2019t certain it\u2019s completely authentic either. There\u2019s a moderate chance it\u2019s been altered, though no clear evidence was found.",
+      "provenance": "The video may be authentic, or it may have been lightly edited without leaving detectable traces. Without further analysis, its origin and integrity cannot be confirmed.",
+      "confidence_note": "The system is moderately confident (59.6%) that manipulation occurred, but no specific forensic indicators were detected, leading to an uncertain verdict.",
+      "recommended_action": "Flag for manual review \u2014 result is inconclusive"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/original/005.mp4",
+    "label": 0,
+    "manipulation_type": "real",
+    "score": 0.5313,
+    "verdict": "uncertain",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "UNCERTAIN",
+      "technical_explanation": "The system detected no specific manipulation artifacts or forensic signals that confirm tampering, but the manipulation confidence score of 53.1% indicates a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies suggest the video may be authentic, but the uncertainty threshold is not sufficiently low to rule out subtle edits.",
+      "user_explanation": "The video doesn\u2019t show obvious signs of being edited, but the system isn\u2019t certain it\u2019s completely authentic. There\u2019s a moderate chance it\u2019s been altered in some way, though no clear evidence was found.",
+      "provenance": "The video likely originated as a real recording, but its authenticity cannot be confirmed due to ambiguous forensic signals. It may have been lightly edited or reprocessed without leaving clear traces.",
+      "confidence_note": "The system is moderately confident (53.1% manipulation confidence) but not definitive, due to the absence of clear manipulation indicators and the lack of strong authenticity signals.",
+      "recommended_action": "Flag for manual review \u2014 result is inconclusive"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/original/009.mp4",
+    "label": 0,
+    "manipulation_type": "real",
+    "score": 0.4587,
+    "verdict": "uncertain",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "UNCERTAIN",
+      "technical_explanation": "The system detected no specific manipulation artifacts or forensic signals indicating tampering, but the manipulation confidence score of 45.9% suggests a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies do not confirm authenticity, leaving the verdict inconclusive.",
+      "user_explanation": "The video doesn\u2019t show obvious signs of being edited, but the system isn\u2019t certain it\u2019s completely authentic either. There\u2019s a moderate chance it\u2019s been altered, though no clear evidence was found.",
+      "provenance": "The video may be authentic, or it may have been lightly edited without leaving detectable traces. Without further analysis, its origin and integrity cannot be confirmed.",
+      "confidence_note": "The system is moderately confident (45.9%) that manipulation may have occurred, but no specific evidence was found to support or refute this, leading to an uncertain verdict.",
+      "recommended_action": "Flag for manual review \u2014 result is inconclusive"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/original/011.mp4",
+    "label": 0,
+    "manipulation_type": "real",
+    "score": 0.5773,
+    "verdict": "uncertain",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "UNCERTAIN",
+      "technical_explanation": "The system detected no specific manipulation artifacts or forensic signals that confirm tampering, but the manipulation confidence score of 57.7% indicates a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies suggest the video may be authentic, but the uncertainty threshold is not sufficiently low to rule out subtle edits.",
+      "user_explanation": "This video might be real, but there\u2019s not enough evidence to be sure. The system couldn\u2019t find clear signs of editing, but it also didn\u2019t find strong proof it\u2019s untouched.",
+      "provenance": "The video likely originated as a real recording, but may have undergone minor post-processing or re-encoding without obvious tampering.",
+      "confidence_note": "The system is moderately confident (57.7%) that the video may have been manipulated, but no specific manipulation types were detected, leaving the verdict inconclusive.",
+      "recommended_action": "Flag for manual review \u2014 result is inconclusive"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/original/012.mp4",
+    "label": 0,
+    "manipulation_type": "real",
+    "score": 0.4325,
+    "verdict": "uncertain",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "UNCERTAIN",
+      "technical_explanation": "The system detected no specific manipulation artifacts or forensic signals indicating tampering, but the manipulation confidence score of 43.2% suggests a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies do not confirm authenticity, leaving the verdict inconclusive.",
+      "user_explanation": "The video doesn\u2019t show obvious signs of being edited, but the system isn\u2019t certain it\u2019s completely authentic either. There\u2019s a moderate chance it\u2019s been altered, though no clear evidence was found.",
+      "provenance": "The video may be authentic, or it may have been lightly edited without leaving detectable traces. Without further analysis, its origin and integrity cannot be confirmed.",
+      "confidence_note": "The system is moderately confident (56.8% authenticity) but not definitive, due to the absence of clear forensic markers and the elevated manipulation score.",
+      "recommended_action": "Flag for manual review \u2014 result is inconclusive"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/040_997.mp4",
+    "label": 1,
+    "manipulation_type": "FaceSwap",
+    "score": 0.7984,
+    "verdict": "manipulated",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "MANIPULATED",
+      "technical_explanation": "The system detected a 79.8% confidence in manipulation despite no specific manipulation type being identified, suggesting subtle or novel alterations. The absence of flagged artifacts may indicate advanced or undetectable editing techniques, or the model\u2019s uncertainty may stem from limited training on this specific manipulation. The presence of faces does not correlate with detected manipulation types, implying the alteration may not involve facial swaps or common deepfake methods.",
+      "user_explanation": "The video likely has been altered in some way, though we can\u2019t pinpoint exactly how \u2014 perhaps the content was edited or reprocessed without obvious visual cues. It\u2019s not a clear-cut case like a face swap, but the system is fairly confident something was changed.",
+      "provenance": "The video may have been digitally altered using advanced or obscure techniques, possibly during post-production or editing, without leaving obvious forensic traces.",
+      "confidence_note": "The system is moderately confident (79.8%) that the video is manipulated, based on internal signals that don\u2019t map to known manipulation types, and the verdict is preliminary.",
+      "recommended_action": "Flag for manual review \u2014 result is inconclusive"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/032_944.mp4",
+    "label": 1,
+    "manipulation_type": "Deepfakes",
+    "score": 0.7981,
+    "verdict": "manipulated",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "MANIPULATED",
+      "technical_explanation": "The system detected a 79.8% confidence in manipulation despite no specific manipulation type being identified, suggesting subtle or novel alterations. The absence of flagged artifacts may indicate advanced or undetectable editing techniques, or the model\u2019s uncertainty may stem from limited training on this specific manipulation. The presence of faces does not correlate with detected manipulation types, implying the alteration may not involve facial swaps or common deepfake methods.",
+      "user_explanation": "The video likely has been altered in some way, though we can\u2019t pinpoint exactly how \u2014 perhaps the content was edited or reprocessed without obvious visual cues. It\u2019s not a clear-cut case like a face swap, but the system is fairly confident something was changed.",
+      "provenance": "The video may have been digitally altered using advanced or obscure techniques, possibly during post-production or editing, without leaving obvious forensic traces.",
+      "confidence_note": "The system is moderately confident (79.8%) that the video is manipulated, based on internal signals that don\u2019t map to known manipulation types, and the verdict is preliminary.",
+      "recommended_action": "Flag for manual review \u2014 result is inconclusive"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/original/051.mp4",
+    "label": 0,
+    "manipulation_type": "real",
+    "score": 0.0639,
+    "verdict": "likely_real",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "LIKELY_REAL",
+      "technical_explanation": "The video shows no detectable manipulation artifacts such as inconsistent lighting, mismatched shadows, or unnatural facial features. The manipulation confidence score of 6.4% indicates a low likelihood of tampering, and no specific manipulation types were flagged by the forensic analysis.",
+      "user_explanation": "This video appears to be genuine with no signs of digital alteration. The person\u2019s face and surroundings look naturally consistent, and no edits or anomalies were detected.",
+      "provenance": "The video likely originated as a real recording and has not been altered, with no evidence of re-editing or synthetic additions.",
+      "confidence_note": "The system is 93.6% confident the video is authentic, based on the absence of manipulation signals and low manipulation confidence.",
+      "recommended_action": "No action required \u2014 video appears authentic"
+    }
+  },
+  {
+    "path": "/home/Student/s4826850/apmm/data/ff++/original/063.mp4",
+    "label": 0,
+    "manipulation_type": "real",
+    "score": 0.0764,
+    "verdict": "likely_real",
+    "uncertainty": 0.0,
+    "error": "",
+    "qwen": {
+      "judgement": "LIKELY_REAL",
+      "technical_explanation": "The video shows no detectable manipulation artifacts such as inconsistent lighting, mismatched shadows, or unnatural facial features. The manipulation confidence score of 7.6% indicates a low likelihood of tampering, and no specific manipulation types were flagged by forensic analysis.",
+      "user_explanation": "This video appears to be genuine with no signs of digital alteration. The person\u2019s face and surroundings look naturally consistent, and no edits or tricks were detected.",
+      "provenance": "The video likely originated as a real recording and has not been altered or edited in any significant way.",
+      "confidence_note": "The system is 92.4% confident the video is authentic, based on the absence of manipulation signals and low confidence in tampering.",
+      "recommended_action": "No action required \u2014 video appears authentic"
+    }
+  }
+]

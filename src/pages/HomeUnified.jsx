@@ -21,7 +21,7 @@ function hideAllPanels() {
 
 export default function HomeUnified() {
   const navigate = useNavigate();
-  const { setAnalysisInput, setDetected } = useAnalysis();
+  const { setAnalysisInput, setDetected, setRevealMode } = useAnalysis();
   const [inputVisible, setInputVisible] = useState(true);
   const cleanupRevealRef = useRef(null);
 
@@ -41,6 +41,8 @@ export default function HomeUnified() {
     cleanupRevealRef.current?.();
     cleanupRevealRef.current = null;
 
+    const rm = payload?.revealMode === 'allAtOnce' ? 'allAtOnce' : 'guided';
+    setRevealMode(rm);
     setAnalysisInput(payload);
     const d = detectMediaType(payload);
     setDetected(d);
@@ -53,7 +55,9 @@ export default function HomeUnified() {
 
     navigate(
       '/loading',
-      isPrototypeDemo ? { state: { mediaType: d.kind } } : { state: {} },
+      isPrototypeDemo
+        ? { state: { mediaType: d.kind, revealMode: rm } }
+        : { state: { revealMode: rm } },
     );
   }
 

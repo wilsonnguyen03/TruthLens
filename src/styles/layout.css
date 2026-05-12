@@ -288,6 +288,16 @@ section.tl-panel-fs-section {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+section.tl-panel-fs-section[data-tl-panel-id='authenticity']
+  [data-tl-auth-verdict='1'] {
+  height: auto !important;
+  min-height: max-content;
+  overflow: visible;
 }
 
 .tl-panel-grid-placeholder {

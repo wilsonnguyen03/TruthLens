@@ -11,7 +11,7 @@ import { detectMediaType } from '../utils/detectMediaType.js';
 
 export default function LandingPage() {
   const navigate = useNavigate();
-  const { setAnalysisInput, setDetected } = useAnalysis();
+  const { setAnalysisInput, setDetected, setRevealMode } = useAnalysis();
 
   useEffect(() => {
     window?.lucide?.createIcons?.();
@@ -19,10 +19,17 @@ export default function LandingPage() {
 
   function handleAnalyze(payload) {
     setDetected(null);
+    const rm = payload?.revealMode === 'allAtOnce' ? 'allAtOnce' : 'guided';
+    setRevealMode(rm);
     setAnalysisInput(payload);
 
     // Navigate to a dedicated loading screen first.
-    navigate('/loading', isPrototypeDemo ? { state: { mediaType: detectMediaType(payload).kind } } : { state: {} });
+    navigate(
+      '/loading',
+      isPrototypeDemo
+        ? { state: { mediaType: detectMediaType(payload).kind, revealMode: rm } }
+        : { state: { revealMode: rm } },
+    );
   }
 
   return (

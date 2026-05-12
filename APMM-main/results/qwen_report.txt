@@ -1,0 +1,204 @@
+APMM VIDEO ANALYSIS REPORT
+============================================================
+
+Cases: 10  |  Manipulated: 2  |  Real: 2  |  Uncertain: 6
+
+============================================================
+VIDEO: 000.mp4
+True label: REAL  |  Score: 0.623  |  Pipeline: uncertain
+Qwen verdict: UNCERTAIN
+
+FOR THE INVESTIGATOR:
+The system detected no specific manipulation artifacts or forensic signals that confirm tampering, but the manipulation confidence score of 62.3% indicates a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies suggest the video may be authentic, but the uncertainty threshold is not sufficiently low to rule out subtle edits.
+
+FOR THE USER:
+This video might be real, but there’s not enough evidence to be sure. The system couldn’t find clear signs of editing, but it also didn’t find strong proof that it’s untouched.
+
+PROVENANCE:
+The video likely originated as a real recording, but may have undergone minor post-processing or re-encoding without obvious tampering.
+
+RECOMMENDED ACTION:
+Flag for manual review — result is inconclusive
+
+CONFIDENCE:
+The system is moderately confident (62.3%) that the video may have been manipulated, but no specific manipulation types were detected, leaving the verdict inconclusive.
+
+============================================================
+VIDEO: 002.mp4
+True label: REAL  |  Score: 0.596  |  Pipeline: uncertain
+Qwen verdict: UNCERTAIN
+
+FOR THE INVESTIGATOR:
+The system detected no specific manipulation artifacts or forensic signals indicating tampering, but the manipulation confidence score of 59.6% suggests a moderate likelihood of alteration. The absence of flagged manipulation types and lack of face-specific anomalies does not confirm authenticity, leaving the verdict inconclusive.
+
+FOR THE USER:
+The video doesn’t show obvious signs of being edited, but the system isn’t certain it’s completely authentic either. There’s a moderate chance it’s been altered, though no clear evidence was found.
+
+PROVENANCE:
+The video may be authentic, or it may have been lightly edited without leaving detectable traces. Without further analysis, its origin and integrity cannot be confirmed.
+
+RECOMMENDED ACTION:
+Flag for manual review — result is inconclusive
+
+CONFIDENCE:
+The system is moderately confident (59.6%) that manipulation occurred, but no specific forensic indicators were detected, leading to an uncertain verdict.
+
+============================================================
+VIDEO: 005.mp4
+True label: REAL  |  Score: 0.531  |  Pipeline: uncertain
+Qwen verdict: UNCERTAIN
+
+FOR THE INVESTIGATOR:
+The system detected no specific manipulation artifacts or forensic signals that confirm tampering, but the manipulation confidence score of 53.1% indicates a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies suggest the video may be authentic, but the uncertainty threshold is not sufficiently low to rule out subtle edits.
+
+FOR THE USER:
+The video doesn’t show obvious signs of being edited, but the system isn’t certain it’s completely authentic. There’s a moderate chance it’s been altered in some way, though no clear evidence was found.
+
+PROVENANCE:
+The video likely originated as a real recording, but its authenticity cannot be confirmed due to ambiguous forensic signals. It may have been lightly edited or reprocessed without leaving clear traces.
+
+RECOMMENDED ACTION:
+Flag for manual review — result is inconclusive
+
+CONFIDENCE:
+The system is moderately confident (53.1% manipulation confidence) but not definitive, due to the absence of clear manipulation indicators and the lack of strong authenticity signals.
+
+============================================================
+VIDEO: 009.mp4
+True label: REAL  |  Score: 0.459  |  Pipeline: uncertain
+Qwen verdict: UNCERTAIN
+
+FOR THE INVESTIGATOR:
+The system detected no specific manipulation artifacts or forensic signals indicating tampering, but the manipulation confidence score of 45.9% suggests a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies do not confirm authenticity, leaving the verdict inconclusive.
+
+FOR THE USER:
+The video doesn’t show obvious signs of being edited, but the system isn’t certain it’s completely authentic either. There’s a moderate chance it’s been altered, though no clear evidence was found.
+
+PROVENANCE:
+The video may be authentic, or it may have been lightly edited without leaving detectable traces. Without further analysis, its origin and integrity cannot be confirmed.
+
+RECOMMENDED ACTION:
+Flag for manual review — result is inconclusive
+
+CONFIDENCE:
+The system is moderately confident (45.9%) that manipulation may have occurred, but no specific evidence was found to support or refute this, leading to an uncertain verdict.
+
+============================================================
+VIDEO: 011.mp4
+True label: REAL  |  Score: 0.577  |  Pipeline: uncertain
+Qwen verdict: UNCERTAIN
+
+FOR THE INVESTIGATOR:
+The system detected no specific manipulation artifacts or forensic signals that confirm tampering, but the manipulation confidence score of 57.7% indicates a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies suggest the video may be authentic, but the uncertainty threshold is not sufficiently low to rule out subtle edits.
+
+FOR THE USER:
+This video might be real, but there’s not enough evidence to be sure. The system couldn’t find clear signs of editing, but it also didn’t find strong proof it’s untouched.
+
+PROVENANCE:
+The video likely originated as a real recording, but may have undergone minor post-processing or re-encoding without obvious tampering.
+
+RECOMMENDED ACTION:
+Flag for manual review — result is inconclusive
+
+CONFIDENCE:
+The system is moderately confident (57.7%) that the video may have been manipulated, but no specific manipulation types were detected, leaving the verdict inconclusive.
+
+============================================================
+VIDEO: 012.mp4
+True label: REAL  |  Score: 0.432  |  Pipeline: uncertain
+Qwen verdict: UNCERTAIN
+
+FOR THE INVESTIGATOR:
+The system detected no specific manipulation artifacts or forensic signals indicating tampering, but the manipulation confidence score of 43.2% suggests a moderate likelihood of alteration. The absence of flagged manipulation types and the lack of face-specific anomalies do not confirm authenticity, leaving the verdict inconclusive.
+
+FOR THE USER:
+The video doesn’t show obvious signs of being edited, but the system isn’t certain it’s completely authentic either. There’s a moderate chance it’s been altered, though no clear evidence was found.
+
+PROVENANCE:
+The video may be authentic, or it may have been lightly edited without leaving detectable traces. Without further analysis, its origin and integrity cannot be confirmed.
+
+RECOMMENDED ACTION:
+Flag for manual review — result is inconclusive
+
+CONFIDENCE:
+The system is moderately confident (56.8% authenticity) but not definitive, due to the absence of clear forensic markers and the elevated manipulation score.
+
+============================================================
+VIDEO: 040_997.mp4
+True label: FAKE  |  Score: 0.798  |  Pipeline: manipulated
+Qwen verdict: MANIPULATED
+
+FOR THE INVESTIGATOR:
+The system detected a 79.8% confidence in manipulation despite no specific manipulation type being identified, suggesting subtle or novel alterations. The absence of flagged artifacts may indicate advanced or undetectable editing techniques, or the model’s uncertainty may stem from limited training on this specific manipulation. The presence of faces does not correlate with detected manipulation types, implying the alteration may not involve facial swaps or common deepfake methods.
+
+FOR THE USER:
+The video likely has been altered in some way, though we can’t pinpoint exactly how — perhaps the content was edited or reprocessed without obvious visual cues. It’s not a clear-cut case like a face swap, but the system is fairly confident something was changed.
+
+PROVENANCE:
+The video may have been digitally altered using advanced or obscure techniques, possibly during post-production or editing, without leaving obvious forensic traces.
+
+RECOMMENDED ACTION:
+Flag for manual review — result is inconclusive
+
+CONFIDENCE:
+The system is moderately confident (79.8%) that the video is manipulated, based on internal signals that don’t map to known manipulation types, and the verdict is preliminary.
+
+============================================================
+VIDEO: 032_944.mp4
+True label: FAKE  |  Score: 0.798  |  Pipeline: manipulated
+Qwen verdict: MANIPULATED
+
+FOR THE INVESTIGATOR:
+The system detected a 79.8% confidence in manipulation despite no specific manipulation type being identified, suggesting subtle or novel alterations. The absence of flagged artifacts may indicate advanced or undetectable editing techniques, or the model’s uncertainty may stem from limited training on this specific manipulation. The presence of faces does not correlate with detected manipulation types, implying the alteration may not involve facial swaps or common deepfake methods.
+
+FOR THE USER:
+The video likely has been altered in some way, though we can’t pinpoint exactly how — perhaps the content was edited or reprocessed without obvious visual cues. It’s not a clear-cut case like a face swap, but the system is fairly confident something was changed.
+
+PROVENANCE:
+The video may have been digitally altered using advanced or obscure techniques, possibly during post-production or editing, without leaving obvious forensic traces.
+
+RECOMMENDED ACTION:
+Flag for manual review — result is inconclusive
+
+CONFIDENCE:
+The system is moderately confident (79.8%) that the video is manipulated, based on internal signals that don’t map to known manipulation types, and the verdict is preliminary.
+
+============================================================
+VIDEO: 051.mp4
+True label: REAL  |  Score: 0.064  |  Pipeline: likely_real
+Qwen verdict: LIKELY_REAL
+
+FOR THE INVESTIGATOR:
+The video shows no detectable manipulation artifacts such as inconsistent lighting, mismatched shadows, or unnatural facial features. The manipulation confidence score of 6.4% indicates a low likelihood of tampering, and no specific manipulation types were flagged by the forensic analysis.
+
+FOR THE USER:
+This video appears to be genuine with no signs of digital alteration. The person’s face and surroundings look naturally consistent, and no edits or anomalies were detected.
+
+PROVENANCE:
+The video likely originated as a real recording and has not been altered, with no evidence of re-editing or synthetic additions.
+
+RECOMMENDED ACTION:
+No action required — video appears authentic
+
+CONFIDENCE:
+The system is 93.6% confident the video is authentic, based on the absence of manipulation signals and low manipulation confidence.
+
+============================================================
+VIDEO: 063.mp4
+True label: REAL  |  Score: 0.076  |  Pipeline: likely_real
+Qwen verdict: LIKELY_REAL
+
+FOR THE INVESTIGATOR:
+The video shows no detectable manipulation artifacts such as inconsistent lighting, mismatched shadows, or unnatural facial features. The manipulation confidence score of 7.6% indicates a low likelihood of tampering, and no specific manipulation types were flagged by forensic analysis.
+
+FOR THE USER:
+This video appears to be genuine with no signs of digital alteration. The person’s face and surroundings look naturally consistent, and no edits or tricks were detected.
+
+PROVENANCE:
+The video likely originated as a real recording and has not been altered or edited in any significant way.
+
+RECOMMENDED ACTION:
+No action required — video appears authentic
+
+CONFIDENCE:
+The system is 92.4% confident the video is authentic, based on the absence of manipulation signals and low confidence in tampering.

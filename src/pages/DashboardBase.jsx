@@ -12,6 +12,13 @@ import MediaInput from '../components/MediaInput.jsx';
 import { isPrototypeDemo } from '../config/truthlensMode.js';
 import { useAnalysis } from '../context/AnalysisContext.jsx';
 import { detectMediaType } from '../utils/detectMediaType.js';
+import {
+  humanizeApmmFlag,
+  buildApmmAnalysisSummaryHtml,
+  buildApmmDetailsSectionHtml,
+  buildFileContainerMetadataHtml,
+} from '../utils/apmmNarrative.js';
+import { restoreDomTypewriterProse, startDomTypewriter } from '../utils/domTypewriter.js';
 
 function stripScriptsFromBody(html) {
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -110,7 +117,7 @@ function createMapHost(container) {
     `;
 }
 
-function buildDefaultPropagationDataset() {
+export function buildDefaultPropagationDataset() {
   const nodeData = [
     { id: 'origin', label: 'Origin Upload', platform: 'Local', handle: '@you', posted: 'Now', reach: '—' },
     { id: 'botnet', label: 'Bot Amplifier', platform: 'X', handle: '@BotNet_Alpha', posted: '2m ago', reach: '1.2M' },
@@ -353,20 +360,238 @@ export function mountLeafletPropagationMap(container, dataset) {
   return cleanup;
 }
 
-function initPropagationMap() {
+function loadGoogleMaps(apiKey) {
+  if (!apiKey) return Promise.reject(new Error('Missing Google Maps API key'));
+  if (window.google?.maps?.Map && window.google?.maps?.visualization?.HeatmapLayer) {
+    return Promise.resolve(window.google);
+  }
+  if (window.__tlGmapsPromise) return window.__tlGmapsPromise;
+
+  window.__tlGmapsPromise = new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[data-tl-gmaps="1"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve(window.google));
+      existing.addEventListener('error', () => reject(new Error('Google Maps script failed to load')));
+      return;
+    }
+    const s = document.createElement('script');
+    s.async = true;
+    s.defer = true;
+    s.dataset.tlGmaps = '1';
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&v=weekly&libraries=visualization`;
+    s.onload = () => resolve(window.google);
+    s.onerror = () => reject(new Error('Google Maps script failed to load'));
+    document.head.appendChild(s);
+  });
+
+  return window.__tlGmapsPromise;
+}
+
+function installLiveGooglePropagationMap(mapViewport) {
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+
+  mapViewport.querySelector('[data-tl-gmaps-error="1"]')?.remove();
+  const errorBanner = document.createElement('div');
+  errorBanner.dataset.tlGmapsError = '1';
+  errorBanner.className =
+    'absolute inset-x-3 bottom-3 z-[70] rounded border border-white/10 bg-background-900/85 backdrop-blur px-3 py-2 text-[10px] text-gray-300';
+  errorBanner.style.display = 'none';
+  mapViewport.appendChild(errorBanner);
+
+  if (!apiKey) {
+    errorBanner.style.display = '';
+    errorBanner.innerHTML =
+      '<div class="text-gray-400 uppercase tracking-wider mb-0.5">Google Maps</div>' +
+      '<div><strong>Missing <code>VITE_GOOGLE_MAPS_API_KEY</code></strong>. Add it to <code>.env.local</code>, then restart <code>npm run dev</code>.</div>';
+    return () => errorBanner.remove();
+  }
+
+  mapViewport.innerHTML = '<div data-tl-gmaps-host="1" style="position:absolute; inset:0;"></div>';
+  const host = mapViewport.querySelector('[data-tl-gmaps-host="1"]');
+  if (!host) return () => {};
+
+  // Hardcoded “nice heatmap” placeholder (LIVE only). Replace later with real API-driven propagation.
+  const nodes = [
+    { id: 'origin', title: 'Origin Upload', lat: -27.4698, lng: 153.0251, kind: 'origin' },
+    { id: 'telegram', title: 'Telegram', lat: 55.7558, lng: 37.6173, kind: 'normal' },
+    { id: 'x', title: 'X / Twitter', lat: 40.7128, lng: -74.006, kind: 'normal' },
+    { id: 'tiktok', title: 'TikTok', lat: 1.3521, lng: 103.8198, kind: 'normal' },
+  ];
+  const heat = [
+    { lat: -27.4698, lng: 153.0251, reach: 120000, activity: 'Moderate' },
+    { lat: 55.7558, lng: 37.6173, reach: 920000, activity: 'Extreme' },
+    { lat: 40.7128, lng: -74.006, reach: 380000, activity: 'High' },
+    { lat: 1.3521, lng: 103.8198, reach: 250000, activity: 'High' },
+  ];
+
+  let cancelled = false;
+  let map = null;
+  let heatmap = null;
+  let markers = [];
+  let infoWindow = null;
+
+  const cleanup = () => {
+    cancelled = true;
+    try {
+      heatmap?.setMap?.(null);
+    } catch {
+      /* ignore */
+    }
+    try {
+      markers.forEach((m) => m.setMap?.(null));
+    } catch {
+      /* ignore */
+    }
+    markers = [];
+    heatmap = null;
+    infoWindow = null;
+    map = null;
+    try {
+      delete host.__tlGoogleMap;
+      delete host.__tlGoogleBounds;
+    } catch {
+      /* ignore */
+    }
+    try {
+      errorBanner.remove();
+    } catch {
+      /* ignore */
+    }
+  };
+
+  void loadGoogleMaps(apiKey)
+    .then((google) => {
+      if (cancelled) return;
+
+      map = new google.maps.Map(host, {
+        center: { lat: nodes[0].lat, lng: nodes[0].lng },
+        zoom: 2,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: false,
+        clickableIcons: false,
+        restriction: {
+          latLngBounds: { north: 85, south: -85, west: -180, east: 180 },
+          strictBounds: true,
+        },
+        styles: [
+          { elementType: 'geometry', stylers: [{ color: '#0b1020' }] },
+          { elementType: 'labels.text.fill', stylers: [{ color: '#94a3b8' }] },
+          { elementType: 'labels.text.stroke', stylers: [{ color: '#0b1020' }] },
+          { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+          { featureType: 'road', stylers: [{ visibility: 'off' }] },
+          { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+          { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#061427' }] },
+        ],
+      });
+      host.__tlGoogleMap = map;
+
+      infoWindow = new google.maps.InfoWindow({ maxWidth: 320 });
+
+      const svgPinDataUri = (fill, stroke) => {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="48" viewBox="0 0 36 48">
+          <path d="M18 47s14-18.2 14-29.1C32 8.1 25.7 2 18 2S4 8.1 4 17.9C4 28.8 18 47 18 47z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+          <circle cx="18" cy="18" r="6" fill="rgba(255,255,255,0.92)"/>
+        </svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      };
+      const originIcon = {
+        url: svgPinDataUri('#ef4444', 'rgba(15,23,42,0.25)'),
+        scaledSize: new google.maps.Size(34, 46),
+        anchor: new google.maps.Point(17, 46),
+      };
+      const normalIcon = {
+        url: svgPinDataUri('#0ea5e9', 'rgba(15,23,42,0.25)'),
+        scaledSize: new google.maps.Size(28, 38),
+        anchor: new google.maps.Point(14, 38),
+      };
+
+      markers = nodes.map((n) => {
+        const m = new google.maps.Marker({
+          position: { lat: n.lat, lng: n.lng },
+          map,
+          title: n.title,
+          icon: n.kind === 'origin' ? originIcon : normalIcon,
+        });
+        m.addListener('click', () => {
+          if (!infoWindow) return;
+          infoWindow.setContent(
+            `<div style="font-size:12px; line-height:1.35;">
+              <div style="font-weight:800; color:#0f172a;">${n.title}</div>
+              <div style="color:#334155; font-size:11px; margin-top:2px;">Hardcoded placeholder (Phase 2)</div>
+            </div>`,
+          );
+          infoWindow.open({ map, anchor: m });
+        });
+        return m;
+      });
+
+      const maxReach = Math.max(1, ...heat.map((h) => Number(h.reach) || 0));
+      const points = heat.map((h) => {
+        const w = (Number(h.reach) || 0) / maxReach;
+        return { location: new google.maps.LatLng(h.lat, h.lng), weight: Math.max(1, w * 100) };
+      });
+
+      heatmap = new google.maps.visualization.HeatmapLayer({
+        data: points,
+        dissipating: true,
+        radius: 55,
+        opacity: 0.65,
+        gradient: [
+          'rgba(0, 0, 255, 0.0)',
+          'rgba(0,  0, 255, 1.0)',
+          'rgba(0, 255, 255, 1.0)',
+          'rgba(255, 255, 0, 1.0)',
+          'rgba(255, 0, 0, 1.0)',
+        ],
+      });
+      heatmap.setMap(map);
+
+      const bounds = new google.maps.LatLngBounds();
+      nodes.forEach((n) => bounds.extend({ lat: n.lat, lng: n.lng }));
+      map.fitBounds(bounds, 60);
+      // Default to a global view; users can zoom in as desired.
+      try {
+        map.setCenter({ lat: 15, lng: 0 });
+        map.setZoom(1);
+      } catch {
+        /* ignore */
+      }
+      host.__tlGoogleBounds = bounds;
+    })
+    .catch((err) => {
+      errorBanner.style.display = '';
+      const msg = String(err?.message || err || 'Unknown error');
+      errorBanner.innerHTML =
+        `<div class="text-gray-400 uppercase tracking-wider mb-0.5">Google Maps</div>` +
+        `<div><strong>Failed to load</strong>. ${msg}</div>`;
+    });
+
+  return () => cleanup();
+}
+
+function initPropagationMap({ empty } = {}) {
   const mapPanelSection = Array.from(document.querySelectorAll('section')).find((s) =>
     s.textContent?.includes('Propagation Map'),
   );
   const mapViewport = mapPanelSection?.querySelector('.map-bg');
   if (!mapViewport) return () => {};
-  const dataset = buildDefaultPropagationDataset();
-  return mountLeafletPropagationMap(mapViewport, dataset);
+  if (isPrototypeDemo) {
+    const dataset = empty ? { nodes: [], edges: [], heat: [] } : buildDefaultPropagationDataset();
+    return mountLeafletPropagationMap(mapViewport, dataset);
+  }
+  return installLiveGooglePropagationMap(mapViewport);
 }
 
-export function initChartsOnce(chartsRef) {
+/**
+ * @param {React.MutableRefObject<Record<string, unknown>>} chartsRef
+ * @param {{ empty?: boolean }} [options] — empty: start charts blank for staged “all at once” video fill
+ */
+export function initChartsOnce(chartsRef, options = {}) {
   if (!window?.Chart) return () => {};
 
   const Chart = window.Chart;
+  const empty = !!options.empty;
   Chart.defaults.color = '#94a3b8';
   Chart.defaults.font = Chart.defaults.font || {};
   Chart.defaults.font.family = "'Inter', sans-serif";
@@ -379,13 +604,31 @@ export function initChartsOnce(chartsRef) {
   const waveformCanvas = document.getElementById('waveformChart');
   const sourceIntentPieCanvas = document.getElementById('sourceIntentPieChart');
 
+  const last24hLabels = (() => {
+    const end = new Date();
+    end.setMinutes(0, 0, 0); // align to the top of the current hour
+    const start = new Date(end.getTime() - 24 * 60 * 60 * 1000);
+    const fmtDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+    const fmtTime = new Intl.DateTimeFormat(undefined, { hour: 'numeric' });
+    const labels = [];
+    for (let i = 0; i < 7; i += 1) {
+      const d = new Date(start.getTime() + i * 4 * 60 * 60 * 1000);
+      labels.push(i === 0 ? `${fmtDate.format(d)} ${fmtTime.format(d)}` : fmtTime.format(d));
+    }
+    return labels;
+  })();
+
+  const intentData = empty
+    ? { labels: ['Propaganda', 'Clickbait', 'Satire', 'Organic'], datasets: [{ data: [0, 0, 0, 0], backgroundColor: ['#334155', '#334155', '#334155', '#334155'], borderWidth: 0 }] }
+    : {
+        labels: ['Propaganda', 'Clickbait', 'Satire', 'Organic'],
+        datasets: [{ data: [45, 30, 15, 10], backgroundColor: ['#ef4444', '#f59e0b', '#06b6d4', '#4b5563'], borderWidth: 0 }],
+      };
+
   if (!chartsRef.current.intent && intentCanvas) {
     chartsRef.current.intent = new Chart(intentCanvas.getContext('2d'), {
       type: 'pie',
-      data: {
-        labels: ['Propaganda', 'Clickbait', 'Satire', 'Organic'],
-        datasets: [{ data: [45, 30, 15, 10], backgroundColor: ['#ef4444', '#f59e0b', '#06b6d4', '#4b5563'], borderWidth: 0 }],
-      },
+      data: intentData,
       options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
     });
   }
@@ -395,26 +638,34 @@ export function initChartsOnce(chartsRef) {
     chartsRef.current.sourceIntentPie = null;
   }
 
+  const detectionData = empty
+    ? {
+        labels: ['NLP Classifiers', 'Sentiment Analysis', 'Fact Check API', 'Source Credibility'],
+        datasets: [{ data: [0, 0, 0, 0], backgroundColor: ['#334155', '#334155', '#334155', '#334155'], borderWidth: 0, cutout: '75%' }],
+      }
+    : {
+        labels: ['NLP Classifiers', 'Sentiment Analysis', 'Fact Check API', 'Source Credibility'],
+        datasets: [{ data: [40, 30, 20, 10], backgroundColor: ['#06b6d4', '#8b5cf6', '#f59e0b', '#10b981'], borderWidth: 0, cutout: '75%' }],
+      };
+
   if (!chartsRef.current.detection && detectionCanvas) {
     chartsRef.current.detection = new Chart(detectionCanvas.getContext('2d'), {
       type: 'doughnut',
-      data: {
-        labels: ['NLP Classifiers', 'Sentiment Analysis', 'Fact Check API', 'Source Credibility'],
-        datasets: [{ data: [40, 30, 20, 10], backgroundColor: ['#06b6d4', '#8b5cf6', '#f59e0b', '#10b981'], borderWidth: 0, cutout: '75%' }],
-      },
+      data: detectionData,
       options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
     });
   }
 
+  const tractionLineData = empty ? [0, 0, 0, 0, 0, 0, 0] : [12, 19, 45, 120, 145, 160, 155];
   if (!chartsRef.current.traction && tractionCanvas) {
     chartsRef.current.traction = new Chart(tractionCanvas.getContext('2d'), {
       type: 'line',
       data: {
-        labels: ['0h', '4h', '8h', '12h', '16h', '20h', '24h'],
+        labels: last24hLabels,
         datasets: [
           {
             label: 'Engagement Velocity',
-            data: [12, 19, 45, 120, 145, 160, 155],
+            data: tractionLineData,
             borderColor: '#f59e0b',
             backgroundColor: 'rgba(245, 158, 11, 0.1)',
             fill: true,
@@ -427,21 +678,28 @@ export function initChartsOnce(chartsRef) {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: { x: { grid: { display: false } }, y: { display: false } },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#94a3b8', autoSkip: true, maxTicksLimit: 7, maxRotation: 0 },
+          },
+          y: { display: false },
+        },
         plugins: { legend: { display: false } },
       },
     });
   }
 
+  const googleLineData = empty ? [0, 0, 0, 0, 0, 0, 0] : [8, 18, 36, 62, 74, 69, 58];
   if (!chartsRef.current.googlePopularity && googlePopularityCanvas) {
     chartsRef.current.googlePopularity = new Chart(googlePopularityCanvas.getContext('2d'), {
       type: 'line',
       data: {
-        labels: ['0h', '4h', '8h', '12h', '16h', '20h', '24h'],
+        labels: last24hLabels,
         datasets: [
           {
             label: 'Google Search Popularity',
-            data: [8, 18, 36, 62, 74, 69, 58],
+            data: googleLineData,
             borderColor: '#22d3ee',
             backgroundColor: 'rgba(34, 211, 238, 0.16)',
             fill: true,
@@ -455,7 +713,10 @@ export function initChartsOnce(chartsRef) {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          x: { grid: { color: 'rgba(148,163,184,0.10)' }, ticks: { color: '#94a3b8', maxTicksLimit: 5 } },
+          x: {
+            grid: { color: 'rgba(148,163,184,0.10)' },
+            ticks: { color: '#94a3b8', autoSkip: true, maxTicksLimit: 7, maxRotation: 0 },
+          },
           y: {
             grid: { color: 'rgba(148,163,184,0.10)' },
             ticks: { color: '#94a3b8', callback: (v) => `${v}%`, maxTicksLimit: 4 },
@@ -473,6 +734,7 @@ export function initChartsOnce(chartsRef) {
     const flaggedStart = 14;
     const flaggedEnd = 18;
     const envelope = Array.from({ length: barCount }, (_, i) => {
+      if (empty) return 0.04;
       const t = i / (barCount - 1);
       const baseline = 0.22 + Math.sin(t * Math.PI) * 0.18;
       const inFlag = i >= flaggedStart && i <= flaggedEnd;
@@ -589,7 +851,7 @@ function tuneTopRowLayoutAndSourceIntentPanel() {
 
       <div data-tl-source-intent-justification="political" class="hidden rounded border border-white/10 bg-background-900/55 px-3 py-2 text-[11px] text-gray-300 leading-snug">
         <div class="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Justification</div>
-        <div>
+        <div data-tl-typewriter-prose="1">
           The reasoning is well supported by research. The deepfake had a dual objective — to undermine the morale of Ukrainian society and its military, and to persuade the international community of Ukraine's impending defeat. Oxford Academic That is a textbook authoritarian-right operation: nationalist military goals executed through top-down information control. It was described as the first deepfake used in an intentional and broadly deceptive way Euronews — meaning this was not accidental, opportunistic, or grassroots. It was a deliberate, coordinated state-level act.
         </div>
       </div>
@@ -626,37 +888,560 @@ function tuneTopRowLayoutAndSourceIntentPanel() {
           </div>
         </div>
       </div>
-
-      <div data-tl-source-intent-justification="percentages" class="hidden rounded border border-white/10 bg-background-900/55 px-3 py-2 text-[11px] text-gray-300 leading-snug">
-        <div class="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Justification</div>
-        <div>
-          Propaganda 78% … Disinformation 17% … Clickbait 3% … Satire 1% …
-        </div>
-      </div>
     </div>
   `;
 
   const politicalJustification = sourcePanel.querySelector('[data-tl-source-intent-justification="political"]');
-  const pctJustification = sourcePanel.querySelector('[data-tl-source-intent-justification="percentages"]');
   const scrollWrap = sourcePanel.querySelector('[data-tl-source-intent-scroll="1"]');
-  if ((politicalJustification || pctJustification) && !sourcePanel.dataset.tlFsJustificationWired) {
+  if (politicalJustification && !sourcePanel.dataset.tlFsJustificationWired) {
     sourcePanel.dataset.tlFsJustificationWired = '1';
 
+    let cancelProseTypewriter = null;
+
     const sync = () => {
-      const expanded = sourcePanel.classList.contains('tl-panel-fs-section');
+      const expanded =
+        sourcePanel.classList.contains('tl-panel-fs-section') ||
+        sourcePanel.classList.contains(TL_GUIDED_EXPAND_CLASS);
       politicalJustification?.classList.toggle('hidden', !expanded);
-      pctJustification?.classList.toggle('hidden', !expanded);
       if (scrollWrap) {
         // In the grid view we keep the panel compact; in fullscreen let the content scroll.
         scrollWrap.style.overflowY = expanded ? 'auto' : '';
+      }
+
+      const prose = politicalJustification?.querySelector('[data-tl-typewriter-prose="1"]');
+      cancelProseTypewriter?.();
+      cancelProseTypewriter = null;
+      if (!expanded) {
+        if (prose) restoreDomTypewriterProse(prose);
+        return;
+      }
+      if (prose) {
+        cancelProseTypewriter = startDomTypewriter(prose, { msPerChar: 14, startDelayMs: 200 });
       }
     };
     sync();
 
     const obs = new MutationObserver(() => sync());
     obs.observe(sourcePanel, { attributes: true, attributeFilter: ['class'] });
-    sourcePanel.__tlFsJustificationCleanup = () => obs.disconnect();
+    sourcePanel.__tlFsJustificationCleanup = () => {
+      cancelProseTypewriter?.();
+      cancelProseTypewriter = null;
+      obs.disconnect();
+    };
   }
+}
+
+const TL_APMM_OUTPUT_STORAGE_KEY = 'truthlens.apmm.lastOutput.v1';
+
+function readLastApmmOutput() {
+  // Priority order:
+  // 1) explicit runtime injection: `window.__tlApmmLastOutput = {...}`
+  // 2) persisted localStorage (so refresh keeps the last payload for debugging)
+  // Both are optional; we render a friendly placeholder when missing.
+  try {
+    if (window.__tlApmmLastOutput != null) return window.__tlApmmLastOutput;
+  } catch {
+    /* ignore */
+  }
+  try {
+    const raw = localStorage.getItem(TL_APMM_OUTPUT_STORAGE_KEY);
+    if (!raw) return null;
+    return safeJsonParse(raw) ?? raw;
+  } catch {
+    return null;
+  }
+}
+
+function writeLastApmmOutput(payload) {
+  try {
+    window.__tlApmmLastOutput = payload;
+  } catch {
+    /* ignore */
+  }
+  try {
+    localStorage.setItem(TL_APMM_OUTPUT_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    /* ignore */
+  }
+}
+
+function clamp01(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 0;
+  return Math.min(1, Math.max(0, n));
+}
+
+function formatPct01(v) {
+  return `${Math.round(clamp01(v) * 100)}%`;
+}
+
+function uniqStrings(arr) {
+  const out = [];
+  const seen = new Set();
+  (arr || []).forEach((x) => {
+    const s = String(x || '').trim();
+    if (!s) return;
+    if (seen.has(s)) return;
+    seen.add(s);
+    out.push(s);
+  });
+  return out;
+}
+
+function computeVerdictConfidence(payload) {
+  // `calibrated_score` is a manipulation likelihood in [0,1] (higher = more suspicious).
+  // We turn that into a “confidence in the displayed verdict”:
+  // - REAL: confidence ~ (1 - score)
+  // - FAKE/MANIPULATED: confidence ~ score
+  // - UNCERTAIN: ring reflects ambiguity — peaks at 0.5 (max ambiguous), falls to
+  //   0 at the band edges (currently 0.45 / 0.55, see backend `_verdict_from_score`).
+  const verdict = String(payload?.verdict || '').toUpperCase();
+  const score = clamp01(payload?.calibrated_score ?? payload?.raw_score ?? 0.5);
+  if (verdict === 'REAL') return 1 - score;
+  if (verdict === 'FAKE' || verdict === 'MANIPULATED') {
+    // UX choice: for manipulated content, display the face/GenD signal if available,
+    // while keeping backend fusion + thresholds to decide the verdict itself.
+    const face = payload?.assessors?.face_gend?.score;
+    const faceScore = Number.isFinite(Number(face)) ? clamp01(face) : null;
+    return faceScore ?? score;
+  }
+  if (verdict === 'UNCERTAIN') {
+    const distance = Math.min(1, Math.abs(score - 0.5) / 0.05);
+    return Math.max(0, 1 - distance);
+  }
+  return 1 - Math.min(1, Math.abs(score - 0.5) * 2);
+}
+
+function verdictPresentation(payload) {
+  const verdict = String(payload?.verdict || 'UNKNOWN').toUpperCase();
+  const score = clamp01(payload?.calibrated_score ?? payload?.raw_score ?? 0.5);
+  const conf = computeVerdictConfidence(payload);
+
+  if (verdict === 'REAL') {
+    return {
+      label: 'LIKELY AUTHENTIC',
+      accent: 'cyan',
+      icon: 'shield-check',
+      ring: '#22d3ee',
+      score,
+      confidence: conf,
+    };
+  }
+  if (verdict === 'FAKE' || verdict === 'MANIPULATED') {
+    return {
+      label: 'LIKELY MANIPULATED',
+      accent: 'red',
+      icon: 'shield-alert',
+      ring: '#ef4444',
+      score: conf,
+      confidence: conf,
+    };
+  }
+  if (verdict === 'UNCERTAIN') {
+    return {
+      label: 'UNCERTAIN',
+      accent: 'amber',
+      icon: 'help-circle',
+      ring: '#f59e0b',
+      score,
+      confidence: conf,
+    };
+  }
+  return {
+    label: 'UNKNOWN',
+    accent: 'slate',
+    icon: 'shield',
+    ring: '#94a3b8',
+    score,
+    confidence: conf,
+  };
+}
+
+function deriveFlagComments(payload) {
+  const a = payload?.assessors || {};
+  const flags = uniqStrings([
+    ...(a?.metadata?.flags || []),
+    ...(a?.temporal?.flags || []),
+    ...(a?.face_gend?.flags || []),
+  ]);
+  const human = flags.map(humanizeApmmFlag).filter(Boolean);
+  // Also surface high-level manipulation type when present.
+  const mt = String(payload?.manipulation_type || '').trim();
+  if (mt && mt.toLowerCase() !== 'unknown') human.unshift(mt);
+  return uniqStrings(human);
+}
+
+function installAuthenticityVerdictFromApmm() {
+  const grid = document.querySelector('main.grid');
+  if (!grid) return () => {};
+  const section = Array.from(grid.querySelectorAll(':scope > section')).find((s) =>
+    s.textContent?.includes('Authenticity Verdict'),
+  );
+  if (!section) return () => {};
+  // Idempotent: if the inline verdict UI is already present (e.g. React
+  // StrictMode double-effect, HMR, or a remount), skip the innerHTML rebuild
+  // but still re-capture refs and re-register listeners + MutationObserver.
+  // Without this, the second mount used to return a no-op cleanup, leaving
+  // the inline ring stuck on "UPLOAD TO ANALYSE" because no listener was
+  // wired to receive `tl-apmm-payload-refresh` events.
+  const alreadyInstalled = !!section.querySelector('[data-tl-auth-verdict="1"]');
+
+  const existingIdBadge = section.querySelector('[data-tl-authenticity-id="1"]');
+
+  if (!alreadyInstalled) section.innerHTML = `
+    <div data-tl-auth-verdict="1" class="h-full flex flex-col relative overflow-hidden">
+      <div class="tl-panel-authenticity-header flex justify-between items-start mb-2 gap-2">
+        <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider flex items-center gap-2">
+          <i data-tl-auth-icon="1" data-lucide="shield-alert" class="w-4 h-4 text-neon-red"></i> Authenticity Verdict
+        </h2>
+        <span data-tl-authenticity-id-host="1" class="shrink-0"></span>
+      </div>
+
+      <div class="flex-1 flex flex-col items-center justify-center relative">
+        <div class="relative w-48 h-48 flex items-center justify-center mb-2">
+          <svg class="w-full h-full transform -rotate-90">
+            <circle cx="96" cy="96" r="80" stroke="#1e293b" stroke-width="16" fill="transparent"></circle>
+            <circle
+              data-tl-auth-ring="1"
+              cx="96"
+              cy="96"
+              r="80"
+              stroke="#ef4444"
+              stroke-width="16"
+              fill="transparent"
+              stroke-dasharray="502"
+              stroke-dashoffset="502"
+              class="drop-shadow-[0_0_10px_rgba(239,68,68,0.35)]"
+              stroke-linecap="round"
+            ></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span data-tl-auth-confidence="1" class="font-heading text-5xl font-bold text-white drop-shadow-md">—</span>
+            <span data-tl-auth-confidence-sublabel="1" class="text-[10px] text-gray-400 font-bold tracking-[0.2em] mt-1 uppercase">Confidence</span>
+          </div>
+        </div>
+
+        <div class="text-center w-full">
+          <div
+            data-tl-auth-label="1"
+            class="inline-block px-6 py-2 bg-neon-red/10 border border-neon-red/50 rounded-md text-neon-red font-heading font-bold tracking-widest text-xl mb-3"
+          >
+            —
+          </div>
+
+          <div data-tl-auth-comments="1" class="flex flex-wrap gap-2 justify-center px-2"></div>
+
+          <div data-tl-auth-details="1" class="hidden mt-4 w-full max-w-[720px] mx-auto text-left">
+            <div class="rounded border border-white/10 bg-background-900/55 p-3">
+              <div class="text-[10px] text-gray-400 uppercase tracking-wider mb-2">Details</div>
+              <div data-tl-auth-details-body="1" class="space-y-2 text-[11px] text-gray-200"></div>
+              <div class="mt-2 text-[10px] text-gray-500">
+                Tip: expand this panel for a readable breakdown; raw JSON stays under Technical details below.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const idHost = section.querySelector('[data-tl-authenticity-id-host="1"]');
+  if (existingIdBadge && idHost) idHost.appendChild(existingIdBadge);
+
+  const ring = section.querySelector('[data-tl-auth-ring="1"]');
+  const confEl = section.querySelector('[data-tl-auth-confidence="1"]');
+  const labelEl = section.querySelector('[data-tl-auth-label="1"]');
+  const commentsEl = section.querySelector('[data-tl-auth-comments="1"]');
+  const detailsWrap = section.querySelector('[data-tl-auth-details="1"]');
+  const detailsBody = section.querySelector('[data-tl-auth-details-body="1"]');
+  const iconEl = section.querySelector('[data-tl-auth-icon="1"]');
+  const confSublabelEl = section.querySelector('[data-tl-auth-confidence-sublabel="1"]');
+
+  const dash = 502; // circumference approx for r=80 with given styling
+
+  const setAccent = (accent) => {
+    const cls = labelEl?.classList;
+    if (!cls) return;
+    cls.remove(
+      'bg-neon-red/10',
+      'border-neon-red/50',
+      'text-neon-red',
+      'bg-neon-cyan/10',
+      'border-neon-cyan/50',
+      'text-neon-cyan',
+      'bg-neon-amber/10',
+      'border-neon-amber/50',
+      'text-neon-amber',
+      'bg-slate-500/10',
+      'border-slate-500/50',
+      'text-slate-200',
+    );
+    if (accent === 'cyan') cls.add('bg-neon-cyan/10', 'border-neon-cyan/50', 'text-neon-cyan');
+    else if (accent === 'amber') cls.add('bg-neon-amber/10', 'border-neon-amber/50', 'text-neon-amber');
+    else if (accent === 'slate') cls.add('bg-slate-500/10', 'border-slate-500/50', 'text-slate-200');
+    else cls.add('bg-neon-red/10', 'border-neon-red/50', 'text-neon-red');
+  };
+
+  const render = () => {
+    const payload = readLastApmmOutput();
+    if (!payload || typeof payload !== 'object') {
+      if (confEl) confEl.textContent = '—';
+      if (labelEl) labelEl.textContent = 'UPLOAD TO ANALYSE';
+      setAccent('slate');
+      if (commentsEl) {
+        commentsEl.innerHTML = `
+          <span class="px-2 py-1 rounded bg-background-800 border border-white/10 text-xs text-gray-300">
+            Run video analysis to see a verdict.
+          </span>
+        `;
+      }
+      if (detailsBody) detailsBody.innerHTML = '';
+      if (ring) ring.setAttribute('stroke-dashoffset', String(dash));
+      if (ring) ring.setAttribute('stroke', '#94a3b8');
+      if (iconEl) iconEl.setAttribute('data-lucide', 'shield');
+      if (confSublabelEl) confSublabelEl.textContent = 'Confidence';
+      initLucide();
+      return;
+    }
+
+    const pres = verdictPresentation(payload);
+    const conf = clamp01(pres.confidence);
+    const comments = deriveFlagComments(payload);
+
+    if (confEl) confEl.textContent = formatPct01(conf);
+    if (labelEl) labelEl.textContent = pres.label;
+    setAccent(pres.accent);
+    if (confSublabelEl) {
+      confSublabelEl.textContent = pres.accent === 'amber' ? 'Ambiguity' : 'Confidence';
+    }
+
+    if (ring) {
+      ring.setAttribute('stroke', pres.ring);
+      // ring “fills” with confidence (0 -> empty, 1 -> full)
+      ring.setAttribute('stroke-dashoffset', String(Math.round(dash * (1 - conf))));
+      ring.classList.toggle('animate-pulse-glow', pres.accent === 'red');
+      ring.classList.toggle('drop-shadow-[0_0_10px_rgba(239,68,68,0.35)]', pres.accent === 'red');
+    }
+
+    if (iconEl) iconEl.setAttribute('data-lucide', pres.icon);
+    initLucide();
+
+    if (commentsEl) {
+      const top = comments.slice(0, 4);
+      if (!top.length) {
+        commentsEl.innerHTML = `
+          <span class="px-2 py-1 rounded bg-background-800 border border-white/10 text-xs text-gray-300 flex items-center gap-1.5">
+            <i data-lucide="message-circle" class="w-3 h-3 text-gray-400"></i> No flags raised
+          </span>
+        `;
+      } else {
+        commentsEl.innerHTML = top
+          .map(
+            (c) => `
+              <span class="px-2 py-1 rounded bg-background-800 border border-white/10 text-xs text-gray-300 flex items-center gap-1.5 hover:border-neon-cyan/40 transition-colors">
+                <i data-lucide="message-square" class="w-3 h-3 text-neon-cyan"></i> ${c}
+              </span>
+            `,
+          )
+          .join('');
+      }
+      initLucide();
+    }
+
+    if (detailsBody) {
+      detailsBody.innerHTML = buildApmmDetailsSectionHtml(payload);
+    }
+  };
+
+  const syncVisibility = () => {
+    const expanded =
+      section.classList.contains('tl-panel-fs-section') ||
+      section.classList.contains(TL_GUIDED_EXPAND_CLASS);
+    detailsWrap?.classList.toggle('hidden', !expanded);
+    if (expanded) render();
+  };
+
+  const obs = new MutationObserver(() => syncVisibility());
+  obs.observe(section, { attributes: true, attributeFilter: ['class'] });
+  syncVisibility();
+
+  const onStorage = (e) => {
+    if (e.key === TL_APMM_OUTPUT_STORAGE_KEY) render();
+  };
+  const onPayloadRefresh = () => render();
+  window.addEventListener('storage', onStorage);
+  window.addEventListener('tl-apmm-payload-refresh', onPayloadRefresh);
+
+  // Render once for grid view as well (comments/confidence).
+  render();
+
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener('tl-apmm-payload-refresh', onPayloadRefresh);
+    obs.disconnect();
+  };
+}
+
+function installAuthenticityApmmOutputPanel() {
+  const grid = document.querySelector('main.grid');
+  if (!grid) return () => {};
+  const section = Array.from(grid.querySelectorAll(':scope > section')).find((s) =>
+    s.textContent?.includes('Authenticity Verdict'),
+  );
+  if (!section) return () => {};
+  if (section.querySelector('[data-tl-apmm-output="1"]')) return () => {};
+
+  // Convenience hook: lets any fetch/pipeline code call `window.__tlSetApmmLastOutput(payload)`
+  // without importing modules from this file.
+  try {
+    window.__tlSetApmmLastOutput = writeLastApmmOutput;
+  } catch {
+    /* ignore */
+  }
+
+  const wrap = document.createElement('div');
+  wrap.dataset.tlApmmOutput = '1';
+  wrap.className = 'mt-4 w-full max-w-[980px] mx-auto hidden';
+  wrap.innerHTML = `
+    <div class="rounded border border-white/10 bg-background-900/55 overflow-hidden shadow-lg shadow-black/20">
+      <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-white/10 bg-background-900/80">
+        <div class="text-[10px] text-gray-300 uppercase tracking-wider">Analysis breakdown</div>
+        <button
+          type="button"
+          data-tl-apmm-clear="1"
+          class="text-[10px] text-gray-300 hover:text-white transition-colors border border-white/10 px-2 py-1 rounded hover:bg-white/5 whitespace-nowrap"
+        >
+          Clear
+        </button>
+      </div>
+      <div data-tl-apmm-human="1" class="p-4 border-b border-white/10"></div>
+      <div data-tl-apmm-filemeta="1" class="px-4 pb-4 border-b border-white/10"></div>
+      <details class="border-t border-white/10 group">
+        <summary class="px-3 py-2.5 cursor-pointer text-[10px] text-gray-400 uppercase tracking-wider hover:text-gray-200 list-none flex items-center justify-between select-none marker:content-none">
+          <span>Technical details (JSON)</span>
+          <span class="text-gray-600 group-open:rotate-180 transition-transform text-xs" aria-hidden="true">▼</span>
+        </summary>
+        <div class="px-3 pb-2 flex justify-end">
+          <button
+            type="button"
+            data-tl-apmm-copy="1"
+            class="text-[10px] text-neon-cyan hover:text-white transition-colors border border-neon-cyan/30 px-2 py-1 rounded hover:bg-neon-cyan/10 whitespace-nowrap"
+          >
+            Copy JSON
+          </button>
+        </div>
+        <pre
+          data-tl-apmm-pre="1"
+          class="max-h-[40vh] overflow-auto px-3 pb-3 text-[11px] leading-relaxed text-gray-200 font-mono whitespace-pre-wrap break-words"
+        ></pre>
+      </details>
+      <div class="px-3 py-2 border-t border-white/10 text-[10px] text-gray-500">
+        Plain-language summary above; open technical details only when you need the raw response.
+      </div>
+    </div>
+  `;
+
+  section.appendChild(wrap);
+
+  const humanHost = wrap.querySelector('[data-tl-apmm-human="1"]');
+  const fileMetaHost = wrap.querySelector('[data-tl-apmm-filemeta="1"]');
+  const pre = wrap.querySelector('[data-tl-apmm-pre="1"]');
+  const copyBtn = wrap.querySelector('[data-tl-apmm-copy="1"]');
+  const clearBtn = wrap.querySelector('[data-tl-apmm-clear="1"]');
+
+  const render = () => {
+    const payload = readLastApmmOutput();
+    if (humanHost) {
+      humanHost.innerHTML = buildApmmAnalysisSummaryHtml(payload);
+    }
+    if (fileMetaHost) {
+      fileMetaHost.innerHTML = buildFileContainerMetadataHtml(payload);
+    }
+    if (!pre) return;
+    if (payload == null) {
+      pre.textContent =
+        'No JSON captured yet.\n\n' +
+        'After video analysis completes, the raw payload appears here.\n' +
+        'Developers can also set window.__tlApmmLastOutput or localStorage key:\n' +
+        `  ${TL_APMM_OUTPUT_STORAGE_KEY}\n`;
+      return;
+    }
+    try {
+      pre.textContent = typeof payload === 'string' ? payload : JSON.stringify(payload, null, 2);
+    } catch {
+      pre.textContent = String(payload);
+    }
+  };
+
+  const syncVisibility = () => {
+    const expanded =
+      section.classList.contains('tl-panel-fs-section') ||
+      section.classList.contains(TL_GUIDED_EXPAND_CLASS);
+    wrap.classList.toggle('hidden', !expanded);
+    if (expanded) render();
+  };
+
+  const onCopy = async () => {
+    const payload = readLastApmmOutput();
+    const txt =
+      payload == null ? '' : typeof payload === 'string' ? payload : JSON.stringify(payload, null, 2);
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      copyBtn.textContent = 'Copied';
+      window.setTimeout(() => {
+        copyBtn.textContent = 'Copy JSON';
+      }, 1100);
+    } catch {
+      // Fallback: select the <pre> content if clipboard is unavailable.
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel?.removeAllRanges?.();
+        sel?.addRange?.(range);
+      } catch {
+        /* ignore */
+      }
+    }
+  };
+
+  const onClear = () => {
+    writeLastApmmOutput(null);
+    try {
+      localStorage.removeItem(TL_APMM_OUTPUT_STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+    render();
+  };
+
+  copyBtn?.addEventListener('click', onCopy);
+  clearBtn?.addEventListener('click', onClear);
+
+  // Show only in fullscreen and keep it in sync.
+  const obs = new MutationObserver(() => syncVisibility());
+  obs.observe(section, { attributes: true, attributeFilter: ['class'] });
+  syncVisibility();
+
+  // Also re-render if someone updates the localStorage key externally (e.g. other tab / devtools).
+  const onStorage = (e) => {
+    if (e.key === TL_APMM_OUTPUT_STORAGE_KEY) render();
+  };
+  window.addEventListener('storage', onStorage);
+
+  return () => {
+    try {
+      delete window.__tlSetApmmLastOutput;
+    } catch {
+      /* ignore */
+    }
+    window.removeEventListener('storage', onStorage);
+    obs.disconnect();
+    copyBtn?.removeEventListener('click', onCopy);
+    clearBtn?.removeEventListener('click', onClear);
+    wrap.remove();
+  };
 }
 
 function tuneHeaderLayout() {
@@ -1272,49 +2057,67 @@ function tuneTractionPanelLayout() {
 
   tractionPanel.innerHTML = `
     <div data-tl-traction-layout="1" class="h-full flex flex-col">
-      <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+      <h2 class="font-heading text-sm text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-2">
         <i data-lucide="trending-up" class="w-4 h-4 text-neon-amber"></i> Traction Analysis
       </h2>
-      <div class="flex-1 min-h-0 flex flex-col gap-2 overflow-hidden">
-        <div class="bg-background-800/50 border border-white/10 rounded p-2 shrink-0">
-          <div class="space-y-1.5 text-[10px]">
-            <div class="grid grid-cols-[62px_1fr_34px] items-center gap-2">
+      <div class="flex-1 min-h-0 flex flex-col gap-1 overflow-hidden">
+        <div class="bg-background-800/50 border border-white/10 rounded px-2 py-0.5 shrink-0">
+          <div class="space-y-0.5 text-[9px]">
+            <div data-tl-traction-platform-row="0" class="grid grid-cols-[56px_1fr_30px] items-center gap-1.5">
               <span class="text-gray-300 uppercase tracking-wider">Instagram</span>
-              <div class="h-1.5 rounded-full bg-slate-700/50 overflow-hidden"><div class="h-full rounded-full bg-pink-400/90" style="width: 34%;"></div></div>
-              <span class="text-right text-pink-300">34%</span>
+              <div class="h-1 rounded-full bg-slate-700/50 overflow-hidden"><div data-tl-traction-platform-fill="1" class="h-full rounded-full bg-pink-400/90" style="width: 34%;"></div></div>
+              <span data-tl-traction-platform-pct="1" class="text-right text-pink-300">34%</span>
             </div>
-            <div class="grid grid-cols-[62px_1fr_34px] items-center gap-2">
+            <div data-tl-traction-platform-row="1" class="grid grid-cols-[56px_1fr_30px] items-center gap-1.5">
               <span class="text-gray-300 uppercase tracking-wider">Twitter</span>
-              <div class="h-1.5 rounded-full bg-slate-700/50 overflow-hidden"><div class="h-full rounded-full bg-cyan-400/90" style="width: 28%;"></div></div>
-              <span class="text-right text-cyan-300">28%</span>
+              <div class="h-1 rounded-full bg-slate-700/50 overflow-hidden"><div data-tl-traction-platform-fill="1" class="h-full rounded-full bg-cyan-400/90" style="width: 28%;"></div></div>
+              <span data-tl-traction-platform-pct="1" class="text-right text-cyan-300">28%</span>
             </div>
-            <div class="grid grid-cols-[62px_1fr_34px] items-center gap-2">
+            <div data-tl-traction-platform-row="2" class="grid grid-cols-[56px_1fr_30px] items-center gap-1.5">
               <span class="text-gray-300 uppercase tracking-wider">YouTube</span>
-              <div class="h-1.5 rounded-full bg-slate-700/50 overflow-hidden"><div class="h-full rounded-full bg-red-400/90" style="width: 24%;"></div></div>
-              <span class="text-right text-red-300">24%</span>
+              <div class="h-1 rounded-full bg-slate-700/50 overflow-hidden"><div data-tl-traction-platform-fill="1" class="h-full rounded-full bg-red-400/90" style="width: 24%;"></div></div>
+              <span data-tl-traction-platform-pct="1" class="text-right text-red-300">24%</span>
             </div>
-            <div class="grid grid-cols-[62px_1fr_34px] items-center gap-2">
+            <div data-tl-traction-platform-row="3" class="grid grid-cols-[56px_1fr_30px] items-center gap-1.5">
               <span class="text-gray-300 uppercase tracking-wider">Other</span>
-              <div class="h-1.5 rounded-full bg-slate-700/50 overflow-hidden"><div class="h-full rounded-full bg-slate-400/90" style="width: 14%;"></div></div>
-              <span class="text-right text-slate-300">14%</span>
+              <div class="h-1 rounded-full bg-slate-700/50 overflow-hidden"><div data-tl-traction-platform-fill="1" class="h-full rounded-full bg-slate-400/90" style="width: 14%;"></div></div>
+              <span data-tl-traction-platform-pct="1" class="text-right text-slate-300">14%</span>
             </div>
           </div>
         </div>
-        <div class="bg-background-800/50 border border-white/10 rounded p-2 flex-1 min-h-0">
-          <div class="text-[10px] uppercase tracking-wider text-gray-400 mb-1">Source Traction Over Time</div>
-          <div class="h-[72px]">
+        <div class="bg-background-800/50 border border-white/10 rounded px-2 py-1.5 flex-1 min-h-0 flex flex-col">
+          <div class="mb-0.5 flex items-baseline justify-between gap-2 min-w-0">
+            <span class="text-[10px] uppercase tracking-wider text-gray-400 truncate">Source Traction Over Time</span>
+            <span data-tl-traction-range="1" class="text-[9px] text-gray-500 normal-case tracking-normal whitespace-nowrap"></span>
+          </div>
+          <div data-tl-traction-chart-cell="1" class="flex-1 min-h-0 relative">
             <canvas id="tractionChart"></canvas>
           </div>
         </div>
-        <div class="bg-background-800/50 border border-white/10 rounded p-2 flex-1 min-h-0">
-          <div class="text-[10px] uppercase tracking-wider text-gray-400 mb-1">Google Search Popularity</div>
-          <div class="h-[72px]">
+        <div class="bg-background-800/50 border border-white/10 rounded px-2 py-1.5 flex-1 min-h-0 flex flex-col">
+          <div class="mb-0.5 flex items-baseline justify-between gap-2 min-w-0">
+            <span class="text-[10px] uppercase tracking-wider text-gray-400 truncate">Google Search Popularity</span>
+            <span data-tl-google-range="1" class="text-[9px] text-gray-500 normal-case tracking-normal whitespace-nowrap"></span>
+          </div>
+          <div data-tl-traction-chart-cell="1" class="flex-1 min-h-0 relative">
             <canvas id="googlePopularityChart"></canvas>
           </div>
         </div>
       </div>
     </div>
   `;
+
+  try {
+    const fmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+    const end = new Date();
+    end.setMinutes(0, 0, 0); // align to top of current hour to match the chart x-axis
+    const start = new Date(end.getTime() - 24 * 60 * 60 * 1000);
+    const range = `${fmt.format(start)} – ${fmt.format(end)}`;
+    tractionPanel.querySelector('[data-tl-traction-range="1"]')?.replaceChildren(document.createTextNode(range));
+    tractionPanel.querySelector('[data-tl-google-range="1"]')?.replaceChildren(document.createTextNode(range));
+  } catch {
+    /* ignore */
+  }
 }
 
 const PANEL_ORDER_STORAGE_KEY = 'truthlens.dashboardGridOrder.v1';
@@ -1331,6 +2134,122 @@ function inferMainGridPanelId(section) {
   if (t.includes('Propagation Map')) return 'map';
   if (t.includes('Traction Analysis')) return 'traction';
   return null;
+}
+
+/** Panel is shown in guided overlay: treat like fullscreen for extra details (justifications, APMM block). */
+export const TL_GUIDED_EXPAND_CLASS = 'tl-guided-inline-expanded';
+
+/** @param {string} panelId */
+export function findMainGridPanelSection(panelId) {
+  const grid = document.querySelector('main.grid');
+  if (!grid) return null;
+  for (const s of getMainGridSections(grid)) {
+    if (!s.dataset.tlPanelId) {
+      const id = inferMainGridPanelId(s);
+      if (id) s.dataset.tlPanelId = id;
+    }
+  }
+  return getMainGridSections(grid).find((s) => s.dataset.tlPanelId === panelId) || null;
+}
+
+function applyPropagationMapLayoutOnce(mapBg) {
+  if (!mapBg) return;
+
+  const leafletEl = mapBg.querySelector('[data-tl-leaflet-map]');
+  const lm = leafletEl?.__tlLeafletMap;
+  if (lm && typeof lm.invalidateSize === 'function') {
+    try {
+      lm.invalidateSize();
+    } catch {
+      /* ignore */
+    }
+    return;
+  }
+
+  const gHost = mapBg.querySelector('[data-tl-gmaps-host="1"]');
+  const gMap = gHost?.__tlGoogleMap;
+  if (gMap && window.google?.maps?.event) {
+    try {
+      window.google.maps.event.trigger(gMap, 'resize');
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+/** After moving the propagation panel (e.g. into guided overlay), Leaflet/Google need a layout refresh. */
+export function refreshPropagationMapAfterLayout(section) {
+  const sec = section ?? findMainGridPanelSection('map');
+  if (!sec) return;
+  const mapBg = sec.querySelector('.map-bg');
+  if (!mapBg) return;
+
+  const run = () => applyPropagationMapLayoutOnce(mapBg);
+
+  run();
+  requestAnimationFrame(() => {
+    run();
+    requestAnimationFrame(run);
+  });
+  window.setTimeout(run, 0);
+
+  try {
+    mapBg.__tlMapResizeObs?.disconnect?.();
+    const ro = new ResizeObserver((entries) => {
+      for (const e of entries) {
+        const { width, height } = e.contentRect;
+        if (width > 32 && height > 32) {
+          run();
+          ro.disconnect();
+          try {
+            delete mapBg.__tlMapResizeObs;
+          } catch {
+            mapBg.__tlMapResizeObs = null;
+          }
+          break;
+        }
+      }
+    });
+    mapBg.__tlMapResizeObs = ro;
+    ro.observe(mapBg);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Waveform / Signal Anomaly chart after guided slot layout (section must have non-zero height). */
+export function refreshSignalAnomalyPanelAfterLayout(section) {
+  const sec = section ?? findMainGridPanelSection('variable');
+  if (!sec) return;
+  const canvas = sec.querySelector('#waveformChart');
+  if (!canvas) return;
+
+  const run = () => {
+    try {
+      window.Chart?.getChart?.(canvas)?.resize?.();
+    } catch {
+      /* ignore */
+    }
+  };
+
+  run();
+  requestAnimationFrame(() => {
+    run();
+    requestAnimationFrame(run);
+  });
+  window.setTimeout(run, 0);
+}
+
+/** Zero Source Intent HTML bias bars before staged/guided grow-in animations. */
+export function primeSourceIntentHtmlBarsZero() {
+  const sec = findMainGridPanelSection('sourceIntent');
+  if (!sec) return;
+  sec.querySelectorAll('[data-tl-source-intent-fill="1"]').forEach((el) => {
+    el.style.width = '0%';
+  });
+  sec.querySelectorAll('[data-tl-source-intent-pct="1"]').forEach((el) => {
+    el.textContent = '0%';
+  });
 }
 
 function getMainGridSections(grid) {
@@ -1447,6 +2366,39 @@ function afterPanelFullscreenReflow() {
       window.dispatchEvent(new Event('resize'));
     });
   });
+}
+
+/**
+ * Hard reset: even if state was partially corrupted (overlay removed but state
+ * still set, or vice versa), null the state and purge any orphan FS DOM nodes
+ * so the dragstart and FS-click handlers stop bailing on stale state.
+ * Use this on dashboard mount to guarantee a clean slate after HMR / StrictMode
+ * remounts, where the close path may otherwise be a no-op.
+ */
+function forceResetPanelFullscreen() {
+  try {
+    closePanelFullscreen(true);
+  } catch {
+    /* ignore */
+  }
+  panelFullscreenState = null;
+  try {
+    document.querySelectorAll('[data-tl-panel-fs-overlay="1"]').forEach((el) => el.remove());
+  } catch {
+    /* ignore */
+  }
+  try {
+    document.querySelectorAll('[data-tl-grid-placeholder="1"]').forEach((el) => el.remove());
+  } catch {
+    /* ignore */
+  }
+  try {
+    document.querySelectorAll('section.tl-panel-fs-section').forEach((s) =>
+      s.classList.remove('tl-panel-fs-section'),
+    );
+  } catch {
+    /* ignore */
+  }
 }
 
 /**
@@ -1685,8 +2637,12 @@ export function initPanelReorder() {
     expandBtn.draggable = false;
     expandBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
 
-    const handle = document.createElement('button');
-    handle.type = 'button';
+    // Use a non-button element here: Chromium swallows native HTML5 drag from
+    // <button draggable="true"> children of a click target, so dragstart never
+    // fires. A div with role/tabindex keeps a11y while letting the gesture run.
+    const handle = document.createElement('div');
+    handle.setAttribute('role', 'button');
+    handle.setAttribute('tabindex', '0');
     handle.setAttribute('data-tl-panel-drag-handle', '1');
     handle.setAttribute('aria-label', 'Drag to reorder panel');
     handle.className = 'tl-panel-drag-handle tl-panel-chrome-btn';
@@ -1702,15 +2658,33 @@ export function initPanelReorder() {
   const ac = new AbortController();
   const { signal } = ac;
 
+  // Track the most recently highlighted drop target so dragover can avoid the
+  // O(N) full-grid sweep that was making drag feel sluggish.
+  let lastDropTarget = null;
   const clearDropHighlight = () => {
     getMainGridSections(grid).forEach((s) => s.classList.remove('tl-panel-drop-target'));
+    lastDropTarget = null;
   };
 
   const onFullscreenLaunchClick = (e) => {
     const btn = e.target?.closest?.('[data-tl-panel-fullscreen="1"]');
     if (!btn) return;
     const section = btn.closest('section');
-    if (!section?.dataset?.tlPanelId) return;
+    if (!section?.dataset?.tlPanelId) {
+      console.warn('[TL] Panel FS: clicked section is missing tlPanelId, click ignored');
+      return;
+    }
+
+    // Self-heal: if state is set but the overlay or section is no longer
+    // attached, the close branch below would do nothing useful. Reset and
+    // proceed to open as if no panel were currently fullscreened.
+    if (
+      panelFullscreenState &&
+      (!panelFullscreenState.overlay?.isConnected || !panelFullscreenState.section?.isConnected)
+    ) {
+      console.warn('[TL] Panel FS: detected orphaned panelFullscreenState; resetting');
+      panelFullscreenState = null;
+    }
 
     if (panelFullscreenState?.section === section) {
       e.preventDefault();
@@ -1720,7 +2694,15 @@ export function initPanelReorder() {
     }
 
     const gridEl = section.closest('main.grid');
-    if (!gridEl || section.parentElement !== gridEl) return;
+    if (!gridEl) return;
+    if (section.parentElement !== gridEl) {
+      // Section was wrapped or moved out of the grid; warn for diagnostics
+      // but don't block the user.
+      console.warn(
+        '[TL] Panel FS: section is not a direct child of main.grid; opening anyway',
+        section.dataset.tlPanelId,
+      );
+    }
 
     e.preventDefault();
     e.stopPropagation();
@@ -1731,6 +2713,14 @@ export function initPanelReorder() {
   grid.addEventListener(
     'dragstart',
     (e) => {
+      // Self-heal: orphaned panelFullscreenState would otherwise preventDefault
+      // every drag attempt forever.
+      if (
+        panelFullscreenState &&
+        (!panelFullscreenState.overlay?.isConnected || !panelFullscreenState.section?.isConnected)
+      ) {
+        panelFullscreenState = null;
+      }
       if (panelFsIsOpen()) {
         e.preventDefault();
         return;
@@ -1744,6 +2734,17 @@ export function initPanelReorder() {
       e.dataTransfer.effectAllowed = 'move';
       e.dataTransfer.setData('text/plain', id);
       section.classList.add('tl-panel-dragging');
+      lastDropTarget = null;
+      // Suppress the chunky 30x30 grip-button drag ghost; a 1x1 transparent
+      // canvas keeps the pointer responsive without compositor overhead.
+      try {
+        const img = document.createElement('canvas');
+        img.width = 1;
+        img.height = 1;
+        e.dataTransfer.setDragImage(img, 0, 0);
+      } catch {
+        /* ignore */
+      }
     },
     { signal },
   );
@@ -1765,8 +2766,13 @@ export function initPanelReorder() {
       if (!section) return;
       e.preventDefault();
       e.dataTransfer.dropEffect = 'move';
-      clearDropHighlight();
+      // Hot path: same hovered section as last frame -> no DOM writes.
+      if (lastDropTarget === section) return;
+      if (lastDropTarget && lastDropTarget !== section) {
+        lastDropTarget.classList.remove('tl-panel-drop-target');
+      }
       section.classList.add('tl-panel-drop-target');
+      lastDropTarget = section;
     },
     { signal },
   );
@@ -1779,6 +2785,7 @@ export function initPanelReorder() {
       const related = e.relatedTarget;
       if (related && section.contains(related)) return;
       section.classList.remove('tl-panel-drop-target');
+      if (lastDropTarget === section) lastDropTarget = null;
     },
     { signal },
   );
@@ -1878,8 +2885,12 @@ function initTruthBotChat() {
 
 export default function DashboardBase({ children, onReady }) {
   const navigate = useNavigate();
-  const { setAnalysisInput, setDetected } = useAnalysis();
+  const { setAnalysisInput, setDetected, setRevealMode, revealMode, detected } = useAnalysis();
   const chartsRef = useRef({ intent: null, sourceIntentPie: null, detection: null, traction: null, googlePopularity: null, waveform: null });
+  const revealModeRef = useRef(revealMode);
+  revealModeRef.current = revealMode;
+  const detectedSnapshotRef = useRef(detected);
+  detectedSnapshotRef.current = detected;
   const sanitizedHtml = useMemo(() => stripScriptsFromBody(dashboardRaw), []);
   const legacyHostRef = useRef(null);
   const [newAnalysisOpen, setNewAnalysisOpen] = useState(false);
@@ -1897,13 +2908,36 @@ export default function DashboardBase({ children, onReady }) {
       legacyHostRef.current.dataset.tlMounted = '1';
     }
 
+    // Defensive: clear any stale panel-fullscreen state. Without this, a
+    // StrictMode remount or HMR-orphaned overlay can leave panelFullscreenState
+    // pointing at a phantom section, after which every chrome FS click becomes
+    // a phantom "close" (no visible effect) and every dragstart is preventDefault'd.
+    // forceResetPanelFullscreen also purges orphan overlay / placeholder DOM
+    // nodes so the close path doesn't no-op on partial corruption.
+    forceResetPanelFullscreen();
+
     initLucide();
     tuneHeaderLayout();
     tuneTopRowLayoutAndSourceIntentPanel();
     tuneDetectionPanelLayout();
     tuneTractionPanelLayout();
-    const cleanupCharts = initChartsOnce(chartsRef);
-    const cleanupMap = initPropagationMap();
+    const cleanupAuthVerdict = installAuthenticityVerdictFromApmm();
+    const cleanupApmmOutputPanel = installAuthenticityApmmOutputPanel();
+    // Progressive fill + strip frames until model ready: all-at-once, or guided live video.
+    const progressiveVideoDashboard =
+      revealModeRef.current === 'allAtOnce' ||
+      (revealModeRef.current === 'guided' && detectedSnapshotRef.current?.kind === 'video');
+    try {
+      window.__tlChartsRef = chartsRef;
+      window.__tlStagedVideoDashboard = progressiveVideoDashboard;
+    } catch {
+      /* ignore */
+    }
+    if (progressiveVideoDashboard) {
+      primeSourceIntentHtmlBarsZero();
+    }
+    const cleanupCharts = initChartsOnce(chartsRef, { empty: progressiveVideoDashboard });
+    const cleanupMap = initPropagationMap({ empty: progressiveVideoDashboard && isPrototypeDemo });
     initPanelReorder();
     const cleanupRibbon = initRibbonOverlays();
     const cleanupChat = initTruthBotChat();
@@ -1915,11 +2949,19 @@ export default function DashboardBase({ children, onReady }) {
     });
 
     return () => {
+      try {
+        delete window.__tlChartsRef;
+        delete window.__tlStagedVideoDashboard;
+      } catch {
+        /* ignore */
+      }
       disposePanelReorder?.();
       cleanupRibbon?.();
       cleanupChat?.();
       cleanupMap?.();
       cleanupCharts?.();
+      cleanupApmmOutputPanel?.();
+      cleanupAuthVerdict?.();
       cleanupNewAnalysis?.();
       // StrictMode remount: child `onReady` may replace nodes (e.g. removes `#detectionChart`).
       // Clear host + `tlMounted` so the next mount reinjects fresh HTML and video setup can find canvases again.
@@ -1949,11 +2991,15 @@ export default function DashboardBase({ children, onReady }) {
 
   function handleNewAnalyze(payload) {
     setDetected(null);
+    const rm = payload?.revealMode === 'allAtOnce' ? 'allAtOnce' : 'guided';
+    setRevealMode(rm);
     setAnalysisInput(payload);
     closeNewAnalysis();
     navigate(
       '/loading',
-      isPrototypeDemo ? { state: { mediaType: detectMediaType(payload).kind } } : { state: {} },
+      isPrototypeDemo
+        ? { state: { mediaType: detectMediaType(payload).kind, revealMode: rm } }
+        : { state: { revealMode: rm } },
     );
   }
 

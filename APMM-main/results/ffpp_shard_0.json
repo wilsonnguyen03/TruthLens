@@ -1,0 +1,4505 @@
+{
+  "shard": 0,
+  "per_video": [
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/000.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.9754,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/001.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/002.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/003.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/004.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/005.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/006.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/007.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/008.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/009.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/010.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/011.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/012.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/013.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/014.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/015.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/016.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/017.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/018.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/019.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/020.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/021.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/022.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/023.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/024.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/025.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/026.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/027.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/028.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/029.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/030.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/031.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/032.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/033.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/034.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/035.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/036.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/037.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/038.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/039.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/040.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/041.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/042.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/043.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/044.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/045.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/046.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/047.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/048.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/049.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/050.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/051.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/052.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/053.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/054.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/055.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/056.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/057.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/058.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/059.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/060.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.4863,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/061.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/062.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0278,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/063.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/064.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/065.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/066.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/067.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/068.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/069.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/070.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/071.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/072.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.397,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/073.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/074.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/075.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/076.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/077.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/078.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/079.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/080.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.9607,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/081.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/082.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/083.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/084.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/085.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/086.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/087.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/088.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/089.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/090.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/091.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/092.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/093.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/094.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/095.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/096.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/097.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/098.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/original/099.mp4",
+      "label": 0,
+      "manipulation_type": "real",
+      "score": 0.0,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/000_003.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/001_870.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/002_006.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/003_000.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/004_982.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/005_010.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/006_002.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/007_132.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/008_990.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/009_027.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/010_005.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/011_805.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/012_026.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/013_883.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/014_790.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/015_919.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/016_209.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/017_803.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/018_019.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/019_018.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/020_344.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/021_312.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/022_489.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/023_923.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/024_073.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/025_067.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/026_012.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/027_009.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/028_068.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/029_048.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/030_193.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/031_163.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/032_944.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/033_097.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/034_590.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/035_036.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/036_035.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/037_072.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/038_125.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/039_058.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/040_997.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/041_063.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/042_084.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/043_110.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/044_945.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/045_889.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/046_904.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/047_862.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/048_029.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/049_946.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/050_059.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/051_332.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/052_108.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/053_095.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/054_071.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/055_147.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/056_996.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/057_070.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/058_039.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/059_050.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/060_088.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/061_080.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/062_066.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/063_041.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/064_991.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/065_089.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/066_062.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/067_025.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/068_028.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/069_961.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/070_057.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/071_054.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/072_037.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/073_024.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/074_825.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/075_977.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/076_079.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/077_100.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/078_955.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/079_076.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/080_061.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/081_087.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/082_103.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/083_213.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/084_042.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/085_124.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/086_090.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/087_081.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/088_060.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/089_065.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/090_086.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/091_116.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/092_098.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9915,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/093_121.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/094_111.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/095_053.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/096_101.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/097_033.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/098_092.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Deepfakes/099_295.mp4",
+      "label": 1,
+      "manipulation_type": "Deepfakes",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/000_003.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/001_870.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/002_006.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/003_000.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/004_982.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/005_010.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/006_002.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/007_132.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/008_990.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/009_027.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/010_005.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/011_805.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/012_026.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/013_883.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/014_790.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/015_919.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/016_209.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/017_803.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/018_019.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/019_018.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/020_344.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/021_312.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/022_489.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/023_923.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/024_073.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/025_067.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/026_012.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/027_009.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9998,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/028_068.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/029_048.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/030_193.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/031_163.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/032_944.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/033_097.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/034_590.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/035_036.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/036_035.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/037_072.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/038_125.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/039_058.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/040_997.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/041_063.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/042_084.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/043_110.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/044_945.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/045_889.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/046_904.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/047_862.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/048_029.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/049_946.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/050_059.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/051_332.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/052_108.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/053_095.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/054_071.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/055_147.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/056_996.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/057_070.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/058_039.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/059_050.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/060_088.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/061_080.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/062_066.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/063_041.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/064_991.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/065_089.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/066_062.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/067_025.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/068_028.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/069_961.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/070_057.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/071_054.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/072_037.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/073_024.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/074_825.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/075_977.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/076_079.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/077_100.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/078_955.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/079_076.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/080_061.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/081_087.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/082_103.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/083_213.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/084_042.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/085_124.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/086_090.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/087_081.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/088_060.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/089_065.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/090_086.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/091_116.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/092_098.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/093_121.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/094_111.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/095_053.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/096_101.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/097_033.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/098_092.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/Face2Face/099_295.mp4",
+      "label": 1,
+      "manipulation_type": "Face2Face",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/000_003.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/001_870.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/002_006.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/003_000.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/004_982.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/005_010.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/006_002.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.625,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/007_132.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/008_990.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/009_027.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/010_005.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/011_805.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/012_026.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/013_883.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/014_790.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/015_919.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/016_209.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/017_803.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/018_019.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/019_018.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/020_344.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/021_312.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/022_489.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/023_923.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/024_073.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/025_067.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/026_012.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/027_009.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/028_068.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/029_048.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/030_193.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/031_163.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/032_944.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/033_097.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/034_590.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/035_036.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/036_035.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/037_072.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/038_125.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/039_058.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/040_997.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/041_063.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/042_084.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/043_110.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/044_945.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/045_889.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/046_904.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/047_862.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/048_029.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/049_946.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/050_059.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/051_332.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/052_108.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/053_095.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/054_071.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/055_147.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/056_996.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/057_070.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/058_039.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/059_050.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/060_088.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/061_080.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/062_066.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/063_041.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/064_991.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/065_089.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/066_062.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/067_025.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/068_028.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/069_961.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/070_057.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/071_054.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/072_037.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/073_024.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/074_825.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/075_977.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/076_079.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/077_100.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/078_955.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/079_076.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/080_061.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/081_087.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/082_103.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/083_213.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/084_042.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/085_124.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/086_090.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/087_081.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/088_060.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/089_065.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/090_086.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/091_116.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/092_098.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/093_121.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/094_111.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/095_053.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/096_101.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/097_033.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/098_092.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/FaceSwap/099_295.mp4",
+      "label": 1,
+      "manipulation_type": "FaceSwap",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/000_003.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/001_870.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/002_006.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/003_000.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/004_982.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/005_010.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/006_002.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/007_132.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/008_990.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/009_027.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/010_005.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/011_805.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/012_026.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/013_883.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/014_790.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/015_919.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/016_209.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/017_803.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/018_019.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/019_018.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/020_344.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/021_312.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/022_489.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/023_923.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/024_073.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/025_067.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/026_012.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/027_009.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9999,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/028_068.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/029_048.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/030_193.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/031_163.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/032_944.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/033_097.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/034_590.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/035_036.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/036_035.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/037_072.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/038_125.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/039_058.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/040_997.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/041_063.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/042_084.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/043_110.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/044_945.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/045_889.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/046_904.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/047_862.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/048_029.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/049_946.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/050_059.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/051_332.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/052_108.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/053_095.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/054_071.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/055_147.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/056_996.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/057_070.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/058_039.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/059_050.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/060_088.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/061_080.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/062_066.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/063_041.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/064_991.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/065_089.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/066_062.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/067_025.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/068_028.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/069_961.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/070_057.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 1.0,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/071_054.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.3889,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/072_037.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/073_024.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.0244,
+      "verdict": "likely_real",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/074_825.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/075_977.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/076_079.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/077_100.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/078_955.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/079_076.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/080_061.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/081_087.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/082_103.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/083_213.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/084_042.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/085_124.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/086_090.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/087_081.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/088_060.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/089_065.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/090_086.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/091_116.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.6,
+      "verdict": "uncertain",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/092_098.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/093_121.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/094_111.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9714,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/095_053.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/096_101.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/097_033.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.95,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/098_092.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    },
+    {
+      "path": "/home/Student/s4826850/apmm/data/ff++/manipulated/NeuralTextures/099_295.mp4",
+      "label": 1,
+      "manipulation_type": "NeuralTextures",
+      "score": 0.9955,
+      "verdict": "manipulated",
+      "uncertainty": 0.0,
+      "error": ""
+    }
+  ]
+}
