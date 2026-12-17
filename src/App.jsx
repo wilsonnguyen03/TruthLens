@@ -17,11 +17,23 @@ import DashboardImage from './pages/DashboardImage.jsx';
 import DashboardVideo from './pages/DashboardVideo.jsx';
 import DashboardDemo from './pages/DashboardDemo.jsx';
 import HomeUnified from './pages/HomeUnified.jsx';
+import { IS_SHOWCASE } from './config/showcase.js';
 
 /**
  * Application routes. All dashboard variants share `DashboardBase` + embedded Main Screen HTML.
  */
 export default function App() {
+  if (IS_SHOWCASE) {
+    return (
+      <Routes>
+        <Route path="/" element={<HomeUnified />} />
+        <Route path="/loading" element={<LoadingScreen />} />
+        <Route path="/demo" element={<DashboardDemo />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    );
+  }
+
   return (
     <Routes>
       <Route path="/" element={<HomeUnified />} />

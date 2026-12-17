@@ -1,5 +1,10 @@
 {
-  "buildCommand": "npm run build:mock",
+  "buildCommand": "npm run build:showcase",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

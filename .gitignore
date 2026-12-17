@@ -32,3 +32,6 @@ Thumbs.db
 
 
 .cursor/
+# Local-only demo media (not shipped to the public demo)
+public/*.mp4
+public/*.pdf

@@ -1,7 +1,7 @@
 {
   "name": "truthlens",
   "version": "1.0.0",
-  "description": "TruthLens — React/Vite UI MVP for media verification (detection models TBD).",
+  "description": "TruthLens \u00e2\u20ac\u201d React/Vite UI MVP for media verification (detection models TBD).",
   "private": true,
   "main": "index.js",
   "scripts": {
@@ -13,7 +13,9 @@
     "build": "vite build",
     "build:prototype": "vite build --mode prototype",
     "preview": "vite preview",
-    "build:mock": "vite build --mode mock"
+    "build:mock": "vite build --mode mock",
+    "dev:showcase": "vite --mode showcase",
+    "build:showcase": "vite build --mode showcase"
   },
   "keywords": [],
   "author": "",

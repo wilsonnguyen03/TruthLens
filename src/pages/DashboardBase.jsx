@@ -225,11 +225,14 @@ export function mountLeafletPropagationMap(container, dataset) {
       mapEl.__tlLeafletMap = map;
       mapEl.__tlLeaflet = L;
 
-      const tile = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        noWrap: false,
-        subdomains: 'abcd',
-        maxZoom: 20,
-      }).addTo(map);
+      const tile = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        {
+          noWrap: false,
+          maxZoom: 16,
+          attribution: 'Tiles &copy; Esri',
+        },
+      ).addTo(map);
 
       const worldBounds = L.latLngBounds(L.latLng(-85, -180), L.latLng(85, 180));
       const fitWorldMinZoom = () => {
