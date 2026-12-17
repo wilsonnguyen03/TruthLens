@@ -12,7 +12,8 @@
     "start:prototype": "vite --mode prototype",
     "build": "vite build",
     "build:prototype": "vite build --mode prototype",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:mock": "vite build --mode mock"
   },
   "keywords": [],
   "author": "",
