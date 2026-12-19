@@ -6,6 +6,8 @@ landing input -> loading -> type-specific dashboard.
 This repo keeps the production app in the root and stores UX export artifacts in
 `lovable/` as a design reference.
 
+![dashboard](screenshots/dashboard.png)
+
 ## Current Status
 
 - Dashboard workflow is functional and runs from the root project.
